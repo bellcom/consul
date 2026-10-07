@@ -1,0 +1,24 @@
+---
+da:
+  moderation:
+    comments:
+      index:
+        order: Sorter efter
+    debates:
+      index:
+        order: Sorter efter
+    proposals:
+      index:
+        order: Sorter efter
+        orders:
+          hidden: Skjulte
+          random: Tilfældig
+    budget_investments:
+      index:
+        order: Sorter efter
+    proposal_notifications:
+      index:
+        order: Sorter efter
+    users:
+      index:
+        search: Søg

@@ -1,0 +1,10 @@
+---
+da:
+  legislation:
+    proposals:
+      flash:
+        email_required: Gyldig e-mailadresse er påkrævet for at oprette forslag.
+    summary:
+      top_comments:
+        one: "%{count} comment"
+        other: Top comments

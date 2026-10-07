@@ -1,0 +1,31 @@
+---
+da:
+  activerecord:
+    attributes:
+      budget:
+        description_accepting: Synlig beskrivelse under accept fasen
+        description_selecting: Synlig beskrivelse under udvælgelsesfasen
+        description_valuating: Synlig beskrivelse under vurderingsfasen
+        voting_style: Final voting style
+      budget/heading:
+        max_ballot_lines: Votes allowed
+      proposal:
+        created_at: Oprettet den
+        published_at: Publiceret den
+    errors:
+      models:
+        map_location:
+          attributes:
+            map:
+              invalid: Lokation må ikke være tom. Placer en markør på kortet eller
+                sæt et kryds i afkrydsningsfeltet, hvis lokationsangivelse ikke er
+                nødvendig
+        poll/voter:
+          attributes:
+            user_id:
+              has_voted: User has already voted
+        local_census_record:
+          attributes:
+            document_type:
+              inclusion: is not included in the list, allowed values are 1 for DNI,
+                2 for passport and 3 for residence card.

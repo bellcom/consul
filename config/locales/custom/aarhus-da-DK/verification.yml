@@ -1,0 +1,6 @@
+---
+da:
+  verification:
+    sms:
+      new:
+        phone_placeholder: 'Eksempel: 612345678 eller +45612345678'

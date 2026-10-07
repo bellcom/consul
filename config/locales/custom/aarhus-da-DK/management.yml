@@ -1,0 +1,12 @@
+---
+da:
+  management:
+    email_label: E-mail
+    email_verifications:
+      email_placeholder: Skriv den e-mail denne person anvendte til at oprette sin
+        konto med
+    proposals:
+      print:
+        export_button: Eksporter til PDF
+    sessions:
+      need_managed_user: For at udføre denne handling skal du vælge en bruger.

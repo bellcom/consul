@@ -1,0 +1,53 @@
+---
+da:
+  budgets:
+    groups:
+      show:
+        unfeasible_title: Projekter, der ikke er mulige at gennemføre
+        unfeasible: Se projekter, der ikke kan gennemføres
+        unselected_title: Projekter, der ikke er udvalgt til afstemningsfasen
+        unselected: Se projekter, der ikke er udvalgt til afstemningsfasen
+    index:
+      section_header:
+        all_phases: Se alle faser
+      investment_proyects: Alle projekter
+      unfeasible_investment_proyects: Projekter, der ikke kan gennemføres
+      not_selected_investment_proyects: Projekter, der ikke er udvalgt til afstemning
+    investments:
+      form:
+        map_skip_checkbox: Denne investering har ikke en konkret lokation
+      index:
+        sidebar:
+          by_feasibility: Kan gennemføres
+          feasible: Mulige forslag
+          unfeasible: Ikke mulige forslag
+      investment:
+        already_supported: Du har allerede støttet dette forslag. Del det!
+        confirm_group:
+          one: Du kan kun støtte op om forslag i %{count} distrikt. Hvis du fortsætter,
+            kan du ikke ændre valget af dit distrikt. Er du sikker?
+          other: Du kan kun støtte op om projektidéer i %{count} distrikt. Hvis du
+            fortsætter, kan du ikke ændre valget af dit distrikt. Er du sikker?
+        give_support: Støt
+    progress_bar:
+      assigned: 'Du har tildelt: '
+      available: 'Penge der kan fordeles: '
+      votes:
+        zero: You have selected <strong>0</strong> projects out of <strong>%{limit}</strong>
+        one: You have selected <strong>1</strong> project out of <strong>%{limit}</strong>
+        other: You have selected <strong>%{count}</strong> projects out of <strong>%{limit}</strong>
+        already_supported: Du har allerede støttet dette forslag. Del det!
+        confirm_group:
+          one: Du kan kun støtte op om forslag i %{count} distrikt. Hvis du fortsætter,
+            kan du ikke ændre valget af dit distrikt. Er du sikker?
+          other: Du kan kun støtte op om projektidéer i %{count} distrikt. Hvis du
+            fortsætter, kan du ikke ændre valget af dit distrikt. Er du sikker?
+        support: Støt
+    show:
+      group: Gruppe
+      phase: Aktuel fase
+      unfeasible_title: Projekter, der ikke kan gennemføres
+      unfeasible: Se projekter, der ikke kan gennemføres
+      unselected_title: Projekter, der ikke er udvalgt til afstemning
+      unselected: Se projekter, der ikke er udvalgt til afstemning
+    see_more: Læs mere

@@ -1,0 +1,270 @@
+---
+da:
+  admin:
+    banners:
+      index:
+        edit: Rediger banner
+        delete: Slet banner
+    budgets:
+      actions:
+        confirm:
+          destroy: Confirm deleting
+      index:
+        table_investments: Projektidéer
+        table_edit_groups: Budgetområder
+        table_edit_budget: Rediger
+        table_admin_ballots: Valgsteder
+        edit_groups: Rediger områder
+        edit_budget: Rediger budget
+      edit:
+        dates: Datoer
+        edit_phase: Rediger fase
+      new:
+        title: Nyt deltagerbudget
+    budget_groups:
+      headings_edit: Rediger post
+      index:
+        back: Gå tilbage til budgetter
+    budget_headings:
+      amount:
+        one: Der er 1 post
+        other: Der er %{count} overskrifter
+      form:
+        max_ballot_lines_info: Maximum number of projects a user can vote on this
+          heading during the "Voting projects" phase. Only for budgets using approval
+          voting.
+    budget_phases:
+      edit:
+        summary_help_text: Denne tekst vil informere brugeren om fasen. For at vise
+          informationen selvom fasen ikke er aktiv, skal du sætte kryds i feltet nedenfor
+    budgets_wizard:
+      budgets:
+        continue: Videre
+      groups:
+        continue: Videre
+    milestones:
+      index:
+        delete: Slet proces
+    statuses:
+      index:
+        delete: Slet
+        edit: Rediger
+    dashboard:
+      actions:
+        index:
+          edit: Rediger
+          delete: Slet
+    legislation:
+      processes:
+        form:
+          title_placeholder: Titel på proces
+          summary_placeholder: Kort resumé af beskrivelsen
+          description_placeholder: Tilføj en beskrivelse af processen
+          additional_info_placeholder: Tilføj supplerende brugbar information
+        index:
+          delete: Slet
+        proposals:
+          select_order: Sorter efter
+      draft_versions:
+        edit:
+          markdown_changes_message: You've edited the text without saving it. Do you
+            confirm to leave the page?
+        form:
+          title_placeholder: Skriv titlen på udkastet
+          body_placeholder: Skriv udkast
+      questions:
+        form:
+          title_placeholder: Tilføj et spørgsmål
+    managers:
+      index:
+        name: Navn
+        email: E-mail
+      manager:
+        delete: Slet
+    menu:
+      site_customization:
+        information_texts_menu:
+          devise_views_user: Bruger Samtykke
+      title_booths: Stemmebokse
+    administrators:
+      index:
+        name: Navn
+        email: E-mail
+        description: Beskrivelse
+      administrator:
+        delete: Slet
+    moderators:
+      index:
+        name: Navn
+        email: E-mail
+      moderator:
+        delete: Slet
+    newsletters:
+      index:
+        edit: Rediger
+        delete: Slet
+    admin_notifications:
+      index:
+        edit: Rediger
+        delete: Slet
+    valuators:
+      valuator:
+        delete: Slet
+    poll_officers:
+      search:
+        search: Søg
+        help: To add or remove Poll officers use the search form below.
+    poll_officer_assignments:
+      by_officer:
+        booth: Stemmeboks
+    poll_shifts:
+      new:
+        shifts: Arbejdsplan for dette afstemningssted
+        no_shifts: Dette afstemningssted har ingen tilknyttet arbejdsplan
+      recount_scrutiny: Omtælling & Eftersyn
+    polls:
+      show:
+        booths_tab: Stemmebokse
+        recounts_tab: Omtælling
+      destroy:
+        unable_notice: You cannot delete a poll that has votes
+    recounts:
+      index:
+        title: Omtælling
+        total_final: Endelig omtælling
+        table_booth_name: Afstemningsområde
+    booths:
+      index:
+        no_booths: Der er ingen aktive stemmebokse til kommende afstemninger.
+        add_booth: Tilføj stemmeboks
+      new:
+        title: Ny stemmeboks
+        submit_button: Opret stemmeboks
+      edit:
+        title: Rediger stemmeboks
+        submit_button: Opdater stemmeboks
+      booth:
+        edit: Rediger stemmeboks
+    officials:
+      search:
+        edit_official: Rediger embedsmand
+    organizations:
+      index:
+        search: Søg
+        search_placeholder: Navn, e-mail eller telefonnummer
+    settings:
+      index:
+        features:
+          disabled: Funktion deaktiveret
+          enable: Aktiver
+          disable: Deaktiver
+        remote_census:
+          title: Remote Census configuration
+          how_to_enable: To configure remote census (SOAP) you must enable "Configure
+            connection to remote census (SOAP)" on "Features" tab.
+      remote_census_request_name: Request Data
+      remote_census_response_name: Response Data
+      setting_actions: Handlinger
+      setting_status: Status
+    shared:
+      true_value: Ja
+      false_value: Nej
+      booths_search:
+        button: Søg
+        placeholder: Søg stemmeboks vis navn
+      poll_officers_search:
+        button: Søg
+        placeholder: Søg ansvarlig medarbejder
+      poll_questions_search:
+        button: Søg
+        placeholder: Søg spørgsmål til afstemning
+      proposal_search:
+        button: Søg
+        placeholder: Søg borgerforslag via titel, kode, beskrivelse eller spørgsmål
+      debate_search:
+        button: Search
+        placeholder: Search debates by title or description
+      user_search:
+        button: Søg
+        placeholder: Søg bruger vis navn eller e-mail
+      delete: Slet
+      results_and_stats_reminder: Marking these checkboxes the results and/or stats
+        will be publicly available and every user will see them.
+      close_modal: Luk
+    geozones:
+      index:
+        edit: Rediger
+        delete: Slet
+    signature_sheets:
+      new:
+        text_help:
+          required_fields_note: 'To verify a user, your application needs: Document
+            number'
+          date_of_birth_note: ", Day of birth (dd/mm/yyyy)"
+          postal_code_note: " and Postal Code"
+          required_fields_structure_note: Required fields for each user must be separated
+            by commas and each user must be separated by semicolons.
+          example_text: 'Example: '
+      show:
+        signature_count: 'Number of signatures:'
+        voted:
+          zero: There are no votes created from the verified signatures.
+          one: There is %{count} vote created from the verified signatures.
+          other: There is %{count} votes created from verified signatures.
+    stats:
+      graph:
+        level_2_user: Level 2 users
+      budgets:
+        no_data_before_balloting_phase: There isn't any data to show before the balloting
+          phase.
+        title: Participatory Budgets - Participation stats
+    tags:
+      destroy: Fjern emne
+    users:
+      search:
+        search: Søg
+    site_customization:
+      pages:
+        page:
+          cards_title: Informationsbokse
+        cards:
+          title: Titel
+          description: Beskrivelse
+          link_text: Link tekst
+          link_url: Link URL
+    homepage:
+      cards:
+        title: Titel
+        description: Beskrivelse
+        link_text: Link
+        link_url: Link URL
+    local_census_records:
+      index:
+        create: Create new local census record
+        no_local_census_records: There are no local census records.
+        search:
+          placeholder: Search by document number
+          search: Search
+        import: Import CSV
+      new:
+        creating: Creating new local census record
+      create:
+        notice: New local census record created successfully!
+      edit:
+        editing: Editing local census record
+      update:
+        notice: Local census record updated successfully!
+      destroy:
+        notice: Local census record removed successfully!
+      imports:
+        new:
+          subtitle: Import CSV file
+        create:
+          notice: Local census records import process executed successfully!
+        show:
+          subtitle: Import process results
+          import: Import again
+          errored: Errored rows
+          created: Created records
+        local_census_records:
+          no_records_found: No records found.

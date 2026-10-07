@@ -1,0 +1,32 @@
+---
+da:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+  number:
+    currency:
+      format:
+        delimiter: "."
+        format: "%n %u"
+        separator: ","
+        unit: kr.
+    format:
+      delimiter: "."
+      separator: ","
+    human:
+      decimal_units:
+        units:
+          unit: ''
+      format:
+        delimiter: ''
+    percentage:
+      format:
+        delimiter: ''
+    precision:
+      format:
+        delimiter: ''
+  time:
+    formats:
+      datetime: "%d-%m-%Y %H:%M:%S"
+      short_datetime: "%d-%m-%Y %H:%M"
+      api: "%d-%m-%Y %H"
