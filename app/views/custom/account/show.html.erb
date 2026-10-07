@@ -1,0 +1,98 @@
+<div class="row account">
+  <div class="small-12 column">
+
+    <div class="float-right text-right">
+      <%= link_to t("account.show.erase_account_link"),
+                  users_registrations_delete_form_path,
+                  class: "delete" %>
+    </div>
+
+    <%= render Shared::AvatarComponent.new(
+          @account,
+          size: 100,
+          class: "margin-bottom"
+        ) %>
+
+    <h1 class="inline-block">
+      <%= t("account.show.title") %>
+    </h1>
+
+    <%= form_for @account, as: :account, url: account_path do |f| %>
+      <%= render "shared/errors", resource: @account %>
+
+      <div class="row">
+        <div class="small-12 medium-7 column">
+
+          <h2><%= t("account.show.personal") %></h2>
+
+          <div class="small-12 medium-10">
+            <% email_value =
+                 @account.email.to_s.end_with?("@nemlogin") ?
+                   "" :
+                   @account.email %>
+
+            <%= f.email_field :email,
+                              value: email_value,
+                              required: true %>
+          </div>
+
+          <div>
+            <label>
+              <input type="checkbox" checked disabled>
+
+              <span class="checkbox">
+                Samtykke givet den
+                <%= l(
+                      @account.created_at.to_date,
+                      format: "%d. %B %Y"
+                    ) %>.
+              </span>
+            </label>
+          </div>
+
+          <div style="margin-bottom: 1rem;">
+            <%= link_to "Læs mere om anvendelse af personoplysninger.",
+                        "/privacy",
+                        target: "_blank",
+                        rel: "noopener" %>
+          </div>
+
+          <div>
+            <%= f.check_box :public_activity %>
+          </div>
+
+          <div>
+            <%= f.check_box :public_interests %>
+          </div>
+
+          <% if @account.official_level == 1 %>
+            <div>
+              <%= f.check_box :official_position_badge %>
+            </div>
+          <% end %>
+
+          <% if feature?("user.recommendations") %>
+            <h2><%= t("account.show.recommendations") %></h2>
+
+            <% if feature?("user.recommendations_on_debates") %>
+              <div>
+                <%= f.check_box :recommended_debates %>
+              </div>
+            <% end %>
+
+            <% if feature?("user.recommendations_on_proposals") %>
+              <div>
+                <%= f.check_box :recommended_proposals %>
+              </div>
+            <% end %>
+          <% end %>
+
+          <%= f.submit t("account.show.save_changes_submit"),
+                       class: "button margin-top" %>
+
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</div>
