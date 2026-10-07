@@ -1,0 +1,32 @@
+<% provide :title, t("budgets.index.title") %>
+<% provide :main_class, "budgets-index budgets-list-index" %>
+
+<%= render Shared::BannerComponent.new("budgets") %>
+
+<% content_for :canonical do %>
+  <%= render "shared/canonical", href: budgets_url %>
+<% end %>
+
+<header>
+  <h1><%= t("budgets.index.title") %></h1>
+</header>
+
+<% if @budgets.any? %>
+  <div class="budgets-list">
+    <% @budgets.each do |budget| %>
+      <%= render Budgets::BudgetTeaserComponent.new(budget) %>
+    <% end %>
+  </div>
+
+  <%= paginate @budgets %>
+<% else %>
+  <div class="row">
+    <div class="small-12 column">
+      <div class="callout primary">
+        <%= t("budgets.index.empty_budgets") %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<%= render Budgets::FooterComponent.new %>

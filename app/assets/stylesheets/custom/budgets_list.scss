@@ -1,0 +1,28 @@
+.budgets-list-index {
+  .budget-teaser {
+    border: 1px solid #d0d1d5;
+    box-shadow: 0 1px 3px #dee0e3;
+    margin-bottom: 1.5rem;
+    padding: 2rem 1rem 1rem;
+  }
+
+  .budget-teaser-title {
+    margin-bottom: 1rem;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  .budget-teaser-phase {
+    margin-top: 0.5rem;
+  }
+
+  .budget-teaser-dates {
+    margin-bottom: 1rem;
+  }
+}
+
+.budgets-back-link {
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,9 @@
+da:
+  budgets:
+    index:
+      view_budget: Se budget
+
+en:
+  budgets:
+    index:
+      view_budget: View budget

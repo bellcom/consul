@@ -1,0 +1,36 @@
+<article id="<%= dom_id(budget) %>" class="budget-teaser">
+  <div class="row budget-teaser-header">
+    <div class="small-12 medium-8 column">
+      <h2 class="budget-teaser-title">
+        <%= link_to budget.name, budget %>
+      </h2>
+    </div>
+
+    <div class="small-12 medium-4 column">
+      <%= link_to t("budgets.index.view_budget"),
+                  budget,
+                  class: "button hollow big expanded",
+                  title: budget.name %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="small-12 column">
+      <h3 class="budget-teaser-phase">
+        <%= t("budgets.index.current_phase") %>: <%= phase.name %>
+      </h3>
+
+      <% if phase.starts_at.present? || phase.ends_at.present? %>
+        <p class="budget-teaser-dates">
+          <%= start_date %><%= " – " if phase.starts_at.present? && phase.ends_at.present? %><%= end_date %>
+        </p>
+      <% end %>
+
+      <% if phase.description.present? %>
+        <div class="budget-teaser-description">
+          <%= wysiwyg(phase.description) %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</article>
