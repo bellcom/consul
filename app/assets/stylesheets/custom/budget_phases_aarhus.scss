@@ -1,0 +1,18 @@
+/*
+ * Aarhus customization:
+ * Show budget phase image above the text and use the full available width.
+ */
+.budget-phases {
+  .budget-phase {
+    flex-direction: column;
+
+    > * {
+      width: 100%;
+
+      img {
+        width: 100%;
+        margin-bottom: 2rem;
+      }
+    }
+  }
+}
