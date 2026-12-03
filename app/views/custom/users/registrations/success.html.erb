@@ -1,0 +1,78 @@
+<h2>Tilmeld dig</h2>
+
+<%= form_with url: users_sign_up_success_path,
+              method: :get,
+              local: true,
+              html: { role: "form" } do %>
+
+  <%= render "shared/errors", resource: @user %>
+
+  <%= hidden_field_tag "user[registration_state]",
+                       @registration_state %>
+
+  <div>
+    <label>
+      <%= check_box_tag "user[terms_of_service]",
+                        "1",
+                        params.dig(:user, :terms_of_service) == "1" %>
+
+      <span class="checkbox">
+        Når du tilmelder dig, accepterer du
+        <%= link_to "brugervilkår og betingelser",
+                    "/conditions",
+                    target: "_blank",
+                    rel: "noopener" %>
+      </span>
+    </label>
+  </div>
+
+  <p>
+    Borgerservice i Aarhus Kommune ønsker i forbindelse med at du som
+    borger kan deltage i prioriteringen af offentlige budgetter at
+    indhente dit samtykke til, at vi behandler personoplysninger om dig.
+  </p>
+
+  <div>
+    <label>
+      <%= check_box_tag "user[consent_and_information]",
+                        "1",
+                        params.dig(:user, :consent_and_information) == "1" %>
+
+      <span class="checkbox">
+        Ved afkrydsning af dette felt giver du samtykke til at
+        Borgerservice i Aarhus Kommune, må behandle dine oplysninger som
+        beskrevet. Dit brugernavn vil blive vist i forbindelse med dine
+        indlæg.
+      </span>
+    </label>
+  </div>
+
+  <p>
+    Borgerservice benytter ikke altid dine oplysninger, men vil have
+    mulighed for at kontakte dig pr. e-mail.
+    <%= link_to "Læs mere om anvendelse af personoplysninger",
+                "/privacy",
+                target: "_blank",
+                rel: "noopener" %>
+  </p>
+
+  <p>
+    Det samtykke du har givet, kan til enhver tid trækkes tilbage, dog
+    uden at ændre på lovligheden af den behandling, der allerede måtte
+    være foretaget. Hvis du ønsker at tilbagetrække dit samtykke, kan du
+    henvende dig mundtligt, på mail eller skriftligt til Demokrati og
+    Udvikling, Borgerservice, Hack Kampmanns Pl. 2, 8000 Aarhus C.
+  </p>
+
+  <div class="small-12 medium-6 small-centered">
+    <%= submit_tag "Tilmeld dig",
+                   class: "button expanded" %>
+  </div>
+
+  <div class="text-center">
+    <%= link_to "Annuller",
+                root_path,
+                class: "delete" %>
+  </div>
+
+<% end %>

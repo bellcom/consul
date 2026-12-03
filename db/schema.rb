@@ -231,10 +231,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.boolean "allow_custom_content", default: false
     t.text "latitude"
     t.text "longitude"
-    t.integer "geozone_id"
     t.integer "max_ballot_lines", default: 1
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
+    t.integer "geozone_id"
     t.index ["geozone_id"], name: "index_budget_headings_on_geozone_id"
     t.index ["group_id"], name: "index_budget_headings_on_group_id"
   end
@@ -389,6 +389,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.text "description_informing"
     t.string "voting_style", default: "knapsack"
     t.boolean "published"
+    t.decimal "map_latitude"
+    t.decimal "map_longitude"
+    t.integer "map_zoom"
     t.boolean "hide_money", default: false
   end
 
@@ -1627,6 +1630,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.boolean "public_interests", default: false
     t.boolean "recommended_debates"
     t.boolean "recommended_proposals"
+    t.string "fullname"
     t.string "subscriptions_token"
     t.integer "failed_attempts", default: 0, null: false
     t.datetime "locked_at", precision: nil
@@ -1760,7 +1764,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.index ["cardable_id"], name: "index_widget_cards_on_cardable_id"
   end
 
-  create_table "widget_feeds", id: :serial, force: :cascade do |t|
+  create_table "widget_feeds", id: false, force: :cascade do |t|
+    t.serial "id", null: false
     t.string "kind"
     t.integer "limit", default: 3
     t.datetime "created_at", precision: nil, null: false
