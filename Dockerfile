@@ -39,8 +39,10 @@ WORKDIR $RAILS_ROOT
 # Install Node
 COPY .node-version ./
 ENV PATH=/usr/local/node/bin:$PATH
+# tr strips a trailing CR. A Windows checkout stores .node-version as CRLF,
+# and node-build then looks up a version name that does not exist.
 RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz -C /tmp/ && \
-    /tmp/node-build-master/bin/node-build `cat .node-version` /usr/local/node && \
+    /tmp/node-build-master/bin/node-build "$(tr -d '\r' < .node-version)" /usr/local/node && \
     rm -rf /tmp/node-build-master
 
 # Use the Gemfiles as Docker cache markers. Always bundle before copying app src.
@@ -54,6 +56,9 @@ RUN npm install
 
 # Copy the Rails application into place
 COPY . .
+
+# Shell scripts checked out on Windows have CRLF. Linux refuses a shebang that ends in CR.
+RUN sed -i 's/\r$//' docker-entrypoint.sh bin/*
 
 ENTRYPOINT ["./docker-entrypoint.sh"]
 # Define the script we want run once the container boots

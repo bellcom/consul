@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <% if SiteCustomization::Image.image_for("footer_panorama.png") %>
+    <div class="site-footer-panorama">
+      <%= helpers.image_tag helpers.image_path_for("footer_panorama.png"), alt: "" %>
+    </div>
+  <% end %>
+
+  <div class="site-footer-bar">
+    <div class="site-footer-brand">
+      <%= link_to setting["org_name"], root_path %>
+      <small><%= t("layouts.footer.participation_text") %></small>
+      <small><%= t("layouts.footer.copyright", year: Time.current.year) %></small>
+    </div>
+
+    <div class="site-footer-aside">
+      <%= render Layout::LegalLinksComponent.new %>
+      <%= render Layout::SocialComponent.new %>
+    </div>
+  </div>
+</footer>

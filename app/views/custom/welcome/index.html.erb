@@ -1,0 +1,55 @@
+<% content_for :body_class, "home-page" %>
+
+<% content_for :canonical do %>
+  <%= render "shared/canonical", href: root_url %>
+<% end %>
+
+<% provide :social_media_meta_tags do %>
+  <%= render "shared/social_media_meta_tags", social_url: root_url %>
+<% end %>
+
+<section class="home-hero">
+  <div class="home-hero-intro">
+    <div class="home-hero-copy">
+      <% if @header.present? %>
+        <h1><%= @header.title %></h1>
+        <p><%= @header.description %></p>
+      <% end %>
+    </div>
+
+    <% if @header&.image&.attachment&.attached? %>
+      <%= image_tag @header.image.variant(:large),
+                    class: "home-hero-image",
+                    alt: @header.image.title.presence || @header.title %>
+    <% end %>
+  </div>
+
+  <div class="home-hero-head">
+    <div>
+      <span class="home-eyebrow"><%= t("custom.homepage.now") %></span>
+      <h2><%= t("custom.homepage.active") %></h2>
+    </div>
+    <%= link_to t("custom.homepage.see_all"), budgets_path, class: "home-see-all" %>
+  </div>
+
+  <% if @active_budgets.any? %>
+    <div class="home-active">
+      <% @active_budgets.each do |budget| %>
+        <%= render "budget_card", budget: budget %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="home-empty"><%= t("budgets.index.empty_budgets") %></p>
+  <% end %>
+</section>
+
+<% if @previous_budgets.any? %>
+  <section class="home-previous">
+    <h2><%= t("custom.homepage.previous") %></h2>
+    <div class="home-previous-grid">
+      <% @previous_budgets.each do |budget| %>
+        <%= render "previous_budget", budget: budget %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

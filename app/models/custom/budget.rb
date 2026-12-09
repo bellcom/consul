@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_dependency Rails.root.join("app", "models", "budget").to_s
+load Rails.root.join("app", "models", "budget.rb")
 
 class Budget < ApplicationRecord
   CUSTOM_CURRENCY_SYMBOLS = %w[kr. € $ £ ¥].freeze

@@ -2,8 +2,22 @@ da:
   budgets:
     index:
       view_budget: Se budget
+  custom:
+    homepage:
+      now: Lige nu
+      active: Aktive deltagerbudgetter
+      previous: Tidligere deltagerbudgetter
+      see_all: Se alle →
+      footer_panorama_hint: Panorama over footeren. Et bredt billede, højden tilpasses automatisk.
 
 en:
   budgets:
     index:
       view_budget: View budget
+  custom:
+    homepage:
+      now: Right now
+      active: Active participatory budgets
+      previous: Previous participatory budgets
+      see_all: See all →
+      footer_panorama_hint: Panorama above the footer. A wide image; the height adjusts automatically.

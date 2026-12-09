@@ -1,0 +1,40 @@
+<% phase = budget.current_phase %>
+<% if phase.present? %>
+<% image = budget.image&.attachment&.attached? ? budget.image : nil %>
+<% image ||= phase.image if phase.image&.attachment&.attached? %>
+
+<article class="home-budget-card">
+  <div class="home-budget-photo">
+    <% if image %>
+      <%= image_tag image.variant(:large), alt: image.title.presence || budget.name %>
+    <% end %>
+  </div>
+
+  <div class="home-budget-body">
+    <span class="home-budget-phase"><%= phase.name %></span>
+    <h3><%= link_to budget.name, budget %></h3>
+
+    <% if phase.description.present? %>
+      <p><%= truncate(strip_tags(phase.description.to_s), length: 180) %></p>
+    <% end %>
+
+    <div class="home-budget-footer">
+      <% if phase.starts_at.present? || phase.ends_at.present? %>
+        <small>
+          <%= l(phase.starts_at.to_date) if phase.starts_at.present? %>
+          <%= "–" if phase.starts_at.present? && phase.ends_at.present? %>
+          <%= l(phase.ends_at.to_date) if phase.ends_at.present? %>
+        </small>
+      <% end %>
+
+      <% if phase.main_link_text.present? && phase.main_link_url.present? %>
+        <%= link_to phase.main_link_text, phase.main_link_url, class: "home-budget-action" %>
+      <% elsif budget.main_link_text.present? && budget.main_link_url.present? %>
+        <%= link_to budget.main_link_text, budget.main_link_url, class: "home-budget-action" %>
+      <% else %>
+        <%= link_to t("budgets.index.view_budget"), budget, class: "home-budget-action" %>
+      <% end %>
+    </div>
+  </div>
+</article>
+<% end %>

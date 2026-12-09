@@ -1,0 +1,61 @@
+<header>
+  <%= render Layout::RemoteTranslationsButtonComponent.new(@remote_translations) %>
+
+  <div class="site-locale">
+    <%= render Layout::LocaleSwitcherComponent.new %>
+    <%= render Layout::TopLinksComponent.new %>
+
+    <% if current_user %>
+      <ul class="account-menu menu" data-responsive-menu="medium-dropdown">
+        <%= render Layout::AdminLoginItemsComponent.new(current_user) %>
+        <%= render Layout::NotificationItemComponent.new(current_user) %>
+
+        <% unless Rails.application.multitenancy_management_mode? %>
+          <li>
+            <%= layout_menu_link_to t("layouts.header.my_activity_link"),
+                                    user_path(current_user),
+                                    controller_name == "users",
+                                    rel: "nofollow" %>
+          </li>
+        <% end %>
+        <li>
+          <%= layout_menu_link_to t("layouts.header.my_account_link"),
+                                  account_path,
+                                  controller_name == "account",
+                                  rel: "nofollow" %>
+        </li>
+      </ul>
+    <% end %>
+  </div>
+
+  <div class="site-nav">
+    <h1 class="site-nav-brand">
+      <%= link_to root_path, accesskey: "0" do %>
+        <%= image_tag(image_path_for("logo_header.png"), alt: "") %>
+        <span><%= setting["org_name"] %></span>
+      <% end %>
+    </h1>
+
+    <div class="site-nav-menu">
+      <%= render Layout::SubnavigationComponent.new %>
+    </div>
+
+    <div class="site-nav-actions">
+      <% if current_user %>
+        <%= button_to t("devise_views.menu.login_items.logout"),
+                      destroy_user_session_path,
+                      method: :delete,
+                      form_class: "site-nav-logout",
+                      class: "site-nav-login",
+                      rel: "nofollow" %>
+      <% else %>
+        <%= link_to t("devise_views.menu.login_items.login"),
+                    new_user_session_path,
+                    class: "site-nav-login",
+                    rel: "nofollow" %>
+      <% end %>
+    </div>
+  </div>
+
+  <%= yield :header_addon %>
+</header>

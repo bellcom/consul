@@ -1,0 +1,27 @@
+<% phase = budget.current_phase %>
+<% image = budget.image&.attachment&.attached? ? budget.image : nil %>
+<% image ||= phase.image if phase&.image&.attachment&.attached? %>
+
+<article class="home-previous-card">
+  <div class="home-previous-photo">
+    <% if image %>
+      <%= image_tag image.variant(:large), alt: image.title.presence || budget.name %>
+    <% end %>
+  </div>
+
+  <div class="home-previous-body">
+    <% if phase.present? %>
+      <span class="home-previous-phase"><%= phase.name %></span>
+    <% end %>
+
+    <h3><%= budget.name %></h3>
+
+    <% if phase&.description.present? %>
+      <p><%= truncate(strip_tags(phase.description.to_s), length: 160) %></p>
+    <% end %>
+
+    <%= link_to "#{t("budgets.index.see_results")} →",
+                budget_results_path(budget),
+                class: "home-previous-more" %>
+  </div>
+</article>
