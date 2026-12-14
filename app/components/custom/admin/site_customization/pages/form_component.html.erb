@@ -1,0 +1,170 @@
+<%= render "shared/globalize_locales", resource: page %>
+
+<%= translatable_form_for [:admin, page], html: { class: "site-customization-pages-form", multipart: true } do |f| %>
+  <%= render "shared/errors", resource: page %>
+
+  <div class="row">
+    <div class="small-12 column">
+      <hr>
+    </div>
+
+    <div class="small-12 medium-4 column">
+      <h3><%= t("admin.site_customization.pages.form.options") %></h3>
+      <fieldset>
+        <legend><%= attribute_name(:status) %></legend>
+        <% ::SiteCustomization::Page::VALID_STATUSES.each do |status| %>
+          <span class="radio-and-label">
+            <%= f.radio_button :status, status %>
+          </span>
+        <% end %>
+      </fieldset>
+
+      <%= f.check_box :more_info_flag, class: "small" %>
+      <%= f.check_box :print_content_flag %>
+    </div>
+
+    <div class="small-12 medium-6 column">
+      <%= f.text_field :slug, size: 80,
+                              maxlength: 80,
+                              hint: sanitize(t("admin.site_customization.pages.new.slug_help")) %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="small-12 column">
+      <hr>
+      <%= f.translatable_fields do |translations_form| %>
+        <div class="small-12 column end">
+          <%= translations_form.text_field :title %>
+        </div>
+        <div class="small-12 column">
+          <% if page.faq? || page.vote_guide? %>
+            <%= translations_form.text_field :subtitle, label: t("admin.site_customization.pages.faq.eyebrow") %>
+          <% else %>
+            <%= translations_form.text_field :subtitle %>
+          <% end %>
+        </div>
+        <% if page.faq? || page.vote_guide? %>
+          <div class="small-12 column">
+            <%= translations_form.text_field :steps_heading,
+                                              label: t("admin.site_customization.pages.faq.steps_heading") %>
+          </div>
+        <% end %>
+        <% if page.vote_guide? %>
+          <div class="small-12 column">
+            <%= translations_form.text_field :tally_heading,
+                                              label: t("admin.site_customization.pages.vote.tally_heading") %>
+          </div>
+          <div class="column">
+            <%= translations_form.text_area :tally_body,
+                                             rows: 4,
+                                             label: t("admin.site_customization.pages.vote.tally_body") %>
+          </div>
+          <div class="column">
+            <%= translations_form.text_area :tally_hint,
+                                             rows: 3,
+                                             label: t("admin.site_customization.pages.vote.tally_hint") %>
+          </div>
+        <% end %>
+        <div class="column">
+          <% if page.faq? || page.vote_guide? %>
+            <%= translations_form.text_area :content,
+                                             rows: 4,
+                                             label: t("admin.site_customization.pages.faq.introduction") %>
+          <% else %>
+            <%= translations_form.text_area :content, class: "html-area admin" %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if page.faq? || page.vote_guide? %>
+    <fieldset>
+      <legend><%= t("admin.site_customization.pages.faq.steps_title") %></legend>
+      <p class="help-text">
+        <%= page.vote_guide? ? t("admin.site_customization.pages.vote.steps_help") : t("admin.site_customization.pages.faq.steps_help") %>
+      </p>
+
+      <div id="faq-steps">
+        <%= f.fields_for :steps do |step_form| %>
+          <%= helpers.render partial: "admin/site_customization/pages/step_fields", locals: { f: step_form } %>
+        <% end %>
+      </div>
+
+      <div class="js-add-fields-container">
+        <div class="small-12 medium-6 column end">
+          <%= link_to_add_association t("admin.site_customization.pages.faq.step_add"),
+                                      f,
+                                      :steps,
+                                      partial: "admin/site_customization/pages/step_fields",
+                                      class: "button hollow",
+                                      data: {
+                                        association_insertion_node: "#faq-steps",
+                                        association_insertion_method: "append"
+                                      } %>
+        </div>
+      </div>
+    </fieldset>
+
+    <% if page.faq? %>
+    <fieldset>
+      <legend><%= t("admin.site_customization.pages.faq.questions_title") %></legend>
+      <p class="help-text"><%= t("admin.site_customization.pages.faq.questions_help") %></p>
+
+      <div id="faq-questions">
+        <%= f.fields_for :questions do |question_form| %>
+          <%= helpers.render partial: "admin/site_customization/pages/question_fields", locals: { f: question_form } %>
+        <% end %>
+      </div>
+
+      <div class="js-add-fields-container">
+        <div class="small-12 medium-6 column end">
+          <%= link_to_add_association t("admin.site_customization.pages.faq.question_add"),
+                                      f,
+                                      :questions,
+                                      partial: "admin/site_customization/pages/question_fields",
+                                      class: "button hollow",
+                                      data: {
+                                        association_insertion_node: "#faq-questions",
+                                        association_insertion_method: "append"
+                                      } %>
+        </div>
+      </div>
+    </fieldset>
+    <% end %>
+  <% end %>
+
+  <% if page.vote_guide? %>
+    <fieldset>
+      <legend><%= t("admin.site_customization.pages.vote.examples_title") %></legend>
+      <p class="help-text"><%= t("admin.site_customization.pages.vote.examples_help") %></p>
+
+      <div id="vote-examples">
+        <%= f.fields_for :examples do |example_form| %>
+          <%= helpers.render partial: "admin/site_customization/pages/example_fields", locals: { f: example_form } %>
+        <% end %>
+      </div>
+
+      <div class="js-add-fields-container">
+        <div class="small-12 medium-6 column end">
+          <%= link_to_add_association t("admin.site_customization.pages.vote.example_add"),
+                                      f,
+                                      :examples,
+                                      partial: "admin/site_customization/pages/example_fields",
+                                      class: "button hollow",
+                                      data: {
+                                        association_insertion_node: "#vote-examples",
+                                        association_insertion_method: "append"
+                                      } %>
+        </div>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <div class="row">
+    <div class="small-12 medium-6 large-3 margin-top column">
+      <%= f.submit class: "button success expanded" %>
+    </div>
+  </div>
+<% end %>

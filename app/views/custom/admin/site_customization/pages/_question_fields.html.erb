@@ -1,0 +1,41 @@
+<div class="nested-fields">
+  <div class="row expanded">
+    <div class="small-12 medium-3 column">
+      <%= f.number_field :position, label: t("admin.site_customization.pages.faq.position") %>
+    </div>
+    <div class="small-12 medium-9 column end">
+      <%= link_to_remove_association t("admin.site_customization.pages.faq.question_remove"), f, class: "delete" %>
+    </div>
+  </div>
+
+  <% Setting.enabled_locales.each do |locale| %>
+    <% translation = f.object.translations.detect { |item| item.locale.to_s == locale.to_s } %>
+    <% translation ||= f.object.translations.build(locale: locale).tap(&:mark_for_destruction) %>
+    <div class="translatable-fields js-globalize-attribute <%= highlight_translation_html_class %>"
+         style="<%= display_translation_style(f.object, locale) %>"
+         data-locale="<%= locale %>">
+      <%= f.fields_for :translations, translation do |translations_form| %>
+        <%= translations_form.hidden_field :id if translation.persisted? %>
+        <%= translations_form.hidden_field :locale, value: locale %>
+        <%= translations_form.hidden_field :_destroy,
+                                            value: !enabled_locale?(f.object, locale),
+                                            data: { locale: locale } %>
+
+        <div class="row expanded">
+          <div class="small-12 column">
+            <%= translations_form.text_field :question, label: t("admin.site_customization.pages.faq.question") %>
+          </div>
+        </div>
+        <div class="row expanded">
+          <div class="small-12 column end">
+            <%= translations_form.text_area :answer,
+                                             rows: 3,
+                                             label: t("admin.site_customization.pages.faq.answer") %>
+          </div>
+        </div>
+        <% nil %>
+      <% end %>
+    </div>
+  <% end %>
+  <hr>
+</div>

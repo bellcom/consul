@@ -1,0 +1,54 @@
+<% drawing = SiteCustomization::Image.image_for("budget_faq.png") %>
+
+<section class="faq-page-inner">
+  <div class="faq-head">
+    <div>
+      <% if page.subtitle.present? %>
+        <p class="faq-eyebrow"><%= page.subtitle %></p>
+      <% end %>
+      <h1><%= page.title %></h1>
+      <% if page.content.present? %>
+        <div class="faq-intro"><%= simple_format(page.content) %></div>
+      <% end %>
+    </div>
+
+    <% if drawing %>
+      <%= image_tag image_path_for("budget_faq.png"), class: "faq-drawing", alt: "" %>
+    <% end %>
+  </div>
+
+  <% if page.steps_heading.present? %>
+    <p class="faq-steps-heading"><%= page.steps_heading %></p>
+  <% end %>
+
+  <% if page.steps.any? %>
+    <div class="faq-steps">
+      <% page.steps.each_with_index do |step, index| %>
+        <article class="faq-step <%= "is-active" if step.highlighted? %>">
+          <span class="faq-step-number"><%= index + 1 %></span>
+          <%= render "pages/faq_icon", index: index %>
+          <h2><%= step.title %></h2>
+          <% if step.body.present? %>
+            <p><%= step.body %></p>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if page.questions.any? %>
+    <div class="faq-list">
+      <% page.questions.each_with_index do |item, index| %>
+        <details class="faq-item" <%= "open" if index.zero? %>>
+          <summary>
+            <%= item.question %>
+            <span class="faq-mark" aria-hidden="true"></span>
+          </summary>
+          <% if item.answer.present? %>
+            <p><%= item.answer %></p>
+          <% end %>
+        </details>
+      <% end %>
+    </div>
+  <% end %>
+</section>

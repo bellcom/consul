@@ -1,14 +1,10 @@
 # frozen_string_literal: true
 
-require_dependency Rails.root.join(
-  "app",
-  "components",
-  "admin",
-  "budgets",
-  "form_component"
-).to_s
+class Admin::Budgets::FormComponent < ApplicationComponent; end
 
-class Admin::Budgets::FormComponent < ApplicationComponent
+load Rails.root.join("app", "components", "admin", "budgets", "form_component.rb")
+
+class Admin::Budgets::FormComponent
   def currency_symbol_select_options
     Budget::CUSTOM_CURRENCY_SYMBOLS.map { |cs| [cs, cs] }
   end

@@ -1,0 +1,47 @@
+<% drawing = SiteCustomization::Image.image_for("budget_ballot.png") %>
+
+<section class="budget-vote">
+  <div class="budget-vote-head">
+    <div>
+      <p class="budget-vote-crumb">
+        <%= link_to @budget.name, budget_path(@budget) %>
+        <span aria-hidden="true">/</span>
+        <%= t("budgets.investments.index.vote_breadcrumb") %>
+      </p>
+
+      <h1><%= t("budgets.investments.index.vote_title", name: @budget.name) %></h1>
+      <p class="budget-vote-ingress"><%= t("budgets.investments.index.vote_introduction") %></p>
+    </div>
+
+    <% if drawing %>
+      <%= image_tag image_path_for("budget_ballot.png"), class: "budget-vote-drawing", alt: "" %>
+    <% end %>
+  </div>
+
+  <div class="budget-vote-layout">
+    <div class="budget-vote-main">
+      <% if @investments.any? %>
+        <div class="budget-vote-grid">
+          <% @investments.each do |investment| %>
+            <%= render "vote_card",
+                       investment: investment,
+                       ballot: @ballot,
+                       investment_ids: @investment_ids %>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="budget-vote-empty"><%= t("budgets.investments.index.empty") %></p>
+      <% end %>
+
+      <%= paginate @investments %>
+    </div>
+
+    <aside id="budget-vote-basket" class="budget-vote-basket" aria-label="<%= t("budgets.investments.index.vote_cart") %>" aria-live="polite">
+      <%= render "vote_basket",
+                 ballot: @ballot,
+                 heading: @heading,
+                 budget: @budget,
+                 investment_ids: @investment_ids %>
+    </aside>
+  </div>
+</section>

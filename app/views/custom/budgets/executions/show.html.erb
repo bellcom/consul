@@ -1,0 +1,108 @@
+<% provide :title, t("budgets.executions.title", name: @budget.name) %>
+<% provide :main_class, "budget-executions" %>
+<% content_for :meta_description do %><%= @budget.description_for_phase("finished") %><% end %>
+<% provide :social_media_meta_tags do %>
+  <%= render "shared/social_media_meta_tags",
+             social_url: budget_executions_url(@budget),
+             social_title: @budget.name,
+             social_description: @budget.description_for_phase("finished") %>
+<% end %>
+<% content_for :canonical do %>
+  <%= render "shared/canonical", href: budget_executions_url(@budget) %>
+<% end %>
+
+<% drawing = SiteCustomization::Image.image_for("budget_executions.png") %>
+<% winners = @budget.investments.winners.includes(:image, milestones: [:image, :status]).to_a %>
+<% statuses = @statuses.sort_by(&:id) %>
+<% visible = winners %>
+<% visible = visible.select { |investment| investment.heading_id == params[:heading_id].to_i } if params[:heading_id].present? %>
+<% if params[:milestone_tag].present? %>
+  <% tagged_ids = @budget.investments.winners.tagged_with(params[:milestone_tag]).ids %>
+  <% visible = visible.select { |investment| tagged_ids.include?(investment.id) } %>
+<% end %>
+<% visible = visible.select { |investment| investment.milestone_status_id == params[:status].to_i } if params[:status].present? %>
+<% visible = visible.sort_by { |investment| investment.title.to_s.downcase } %>
+<% filter_params = request.query_parameters.except("status") %>
+
+<section class="budget-executions-page">
+  <div class="budget-executions-head">
+    <div>
+      <p class="budget-executions-crumb">
+        <%= link_to @budget.name, budget_path(@budget) %>
+        <span aria-hidden="true">/</span>
+        <%= t("budgets.executions.link") %>
+      </p>
+      <h1><%= t("budgets.executions.title", name: @budget.name) %></h1>
+      <p class="budget-executions-intro"><%= t("budgets.executions.introduction", count: winners.size) %></p>
+    </div>
+
+    <% if drawing %>
+      <%= image_tag image_path_for("budget_executions.png"), class: "budget-executions-drawing", alt: "" %>
+    <% end %>
+  </div>
+
+  <nav class="budget-executions-tabs">
+    <% if can?(:read_results, @budget) %>
+      <%= link_to t("budgets.results.breadcrumb"), budget_results_path(@budget, heading_id: @budget.headings.first&.to_param) %>
+    <% end %>
+    <%= link_to t("budgets.executions.link"),
+                budget_executions_path(@budget),
+                class: "is-active",
+                aria: { current: "page" } %>
+  </nav>
+
+  <div class="budget-executions-summary">
+    <div class="budget-executions-kpi">
+      <div class="budget-executions-kpi-value"><%= winners.size %></div>
+      <small><%= t("budgets.executions.realized") %></small>
+    </div>
+    <% statuses.each do |status| %>
+      <div class="budget-executions-kpi">
+        <div class="budget-executions-kpi-value">
+          <%= winners.count { |investment| investment.milestone_status_id == status.id } %>
+        </div>
+        <small><%= status.name %></small>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @budget.headings.many? %>
+    <nav class="budget-executions-headings" aria-label="<%= t("budgets.executions.heading_selection_title") %>">
+      <%= link_to t("budgets.executions.filter_all"),
+                  budget_executions_path(@budget, request.query_parameters.except("heading_id")),
+                  class: ("is-active" unless params[:heading_id].present?) %>
+      <% @budget.headings.sort_by_name.each do |heading| %>
+        <%= link_to heading.name,
+                    budget_executions_path(@budget, request.query_parameters.merge(heading_id: heading.id)),
+                    class: ("is-active" if params[:heading_id].to_s == heading.id.to_s) %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <% if statuses.any? %>
+    <div class="budget-executions-toolbar">
+      <nav class="budget-executions-filter" aria-label="<%= t("budgets.executions.filters.status.label") %>">
+        <%= link_to t("budgets.executions.filter_all"),
+                    budget_executions_path(@budget, filter_params),
+                    class: ("is-active" unless params[:status].present?) %>
+        <% statuses.each do |status| %>
+          <%= link_to status.name,
+                      budget_executions_path(@budget, filter_params.merge(status: status.id)),
+                      class: ("is-active" if params[:status].to_s == status.id.to_s) %>
+        <% end %>
+      </nav>
+    </div>
+  <% end %>
+
+  <% if winners.empty? %>
+    <p class="budget-executions-empty"><%= t("budgets.executions.no_winner_investments") %></p>
+  <% elsif visible.empty? %>
+    <p class="budget-executions-empty"><%= t("budgets.executions.empty") %></p>
+  <% else %>
+    <div class="budget-executions-grid">
+      <% visible.each do |investment| %>
+        <%= render "card", investment: investment, statuses: statuses, budget: @budget %>
+      <% end %>
+    </div>
+  <% end %>
+</section>

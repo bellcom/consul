@@ -1,9 +1,4 @@
-require_dependency Rails.root.join(
-  "app",
-  "components",
-  "users",
-  "public_activity_component"
-).to_s
+load Rails.root.join("app", "components", "users", "public_activity_component.rb")
 
 class Users::PublicActivityComponent < ApplicationComponent
   private

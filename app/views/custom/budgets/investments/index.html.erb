@@ -1,0 +1,176 @@
+<% if @budget.balloting? %>
+  <% provide :title, t("budgets.investments.index.vote_title", name: @budget.name) %>
+<% else %>
+  <% provide :title, t("budgets.investments.index.proposals_title", name: @budget.name) %>
+<% end %>
+<% provide :main_class, "budget-investments" %>
+
+<% content_for :canonical do %>
+  <% if @heading.present? %>
+    <%= render "shared/canonical",
+               href: budget_investments_url(@budget, heading_id: @heading.id, filter: @current_filter) %>
+  <% else %>
+    <%= render "shared/canonical", href: budget_investments_url(@budget) %>
+  <% end %>
+<% end %>
+
+<% if @budget.balloting? %>
+  <%= render "vote" %>
+<% else %>
+<% theme = @heading&.name %>
+<% budget_amount = if @budget.show_money?
+                     value = @heading ? @heading.price.to_i : @budget.headings.sum(:price).to_i
+                     @budget.formatted_amount(value) if value.positive?
+                   end %>
+<% proposal_count = @investments.total_count %>
+<% drawing = SiteCustomization::Image.image_for("budget_investments.png") %>
+<section class="budget-proposals">
+  <div class="budget-proposals-head">
+    <div>
+      <p class="budget-proposals-crumb">
+        <%= link_to t("budgets.index.overview_title"), budgets_path %>
+        <span aria-hidden="true">/</span>
+        <%= link_to @budget.name, budget_path(@budget) %>
+        <span aria-hidden="true">/</span>
+        <%= t("budgets.investments.index.breadcrumb") %>
+      </p>
+
+      <h1><%= t("budgets.investments.index.proposals_title", name: @budget.name) %></h1>
+
+      <p class="budget-proposals-ingress">
+        <% introduction = t("budgets.investments.index.proposals_count", count: proposal_count) %>
+        <% introduction += " #{t("budgets.investments.index.proposals_theme", theme: theme)}" if theme.present? %>
+        <% if budget_amount.present? %>
+          <% introduction += ". #{t("budgets.investments.index.proposals_budget", amount: budget_amount)}" %>
+        <% else %>
+          <% introduction += "." %>
+        <% end %>
+        <%= introduction %>
+      </p>
+
+      <% if can?(:create, Budget::Investment.new(budget: @budget)) %>
+        <% if current_user&.level_two_or_three_verified? %>
+          <%= link_to t("budgets.investments.index.sidebar.create"),
+                      new_budget_investment_path(@budget),
+                      class: "budget-proposals-action" %>
+        <% elsif current_user %>
+          <p class="budget-proposals-note">
+            <%= sanitize(t("budgets.investments.index.sidebar.verified_only",
+                           verify: link_to_verify_account)) %>
+          </p>
+        <% else %>
+          <p class="budget-proposals-note">
+            <%= sanitize(t("budgets.investments.index.sidebar.not_logged_in",
+                           sign_in: link_to_signin,
+                           sign_up: link_to_signup)) %>
+          </p>
+        <% end %>
+      <% end %>
+    </div>
+
+    <% if drawing %>
+      <%= image_tag image_path_for("budget_investments.png"), class: "budget-proposals-drawing", alt: "" %>
+    <% end %>
+  </div>
+
+  <div class="budget-proposals-layout">
+    <div class="budget-proposals-main">
+      <div class="budget-proposals-toolbar">
+        <div class="budget-proposals-view" role="group" aria-label="<%= t("shared.view_mode.title") %>">
+          <%= link_to t("budgets.investments.index.view_cards"),
+                      current_path_with_query_params(view: "default", page: 1),
+                      class: ("is-active" if default_view_mode?),
+                      aria: { current: ("page" if default_view_mode?) } %>
+          <%= link_to t("budgets.investments.index.view_list"),
+                      current_path_with_query_params(view: "minimal", page: 1),
+                      class: ("is-active" unless default_view_mode?),
+                      aria: { current: ("page" unless default_view_mode?) } %>
+        </div>
+
+        <% if valid_orders.present? %>
+          <p class="budget-proposals-sort">
+            <span><%= t("budgets.investments.index.sort") %></span>
+            <% valid_orders.each do |order| %>
+              <%= link_to t("budgets.investments.index.orders.#{order}"),
+                          current_path_with_query_params(order: order, page: 1),
+                          class: ("is-active" if order == current_order),
+                          aria: { current: ("page" if order == current_order) } %>
+            <% end %>
+          </p>
+        <% end %>
+      </div>
+
+      <% if @current_filter == "unfeasible" %>
+        <div class="budget-proposals-unfeasible">
+          <h2><%= t("budgets.investments.index.unfeasible") %></h2>
+          <p><%= t("budgets.investments.index.unfeasible_text") %></p>
+        </div>
+      <% end %>
+
+      <% if @investments.any? %>
+        <div class="budget-proposals-grid <%= "is-list" unless default_view_mode? %>">
+          <% @investments.each do |investment| %>
+            <%= render "proposal_card", investment: investment %>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="budget-proposals-empty"><%= t("budgets.investments.index.empty") %></p>
+      <% end %>
+
+      <%= paginate @investments %>
+    </div>
+
+    <aside class="budget-proposals-side">
+      <div class="budget-proposals-box">
+        <h2><%= t("budgets.investments.index.search_form.title") %></h2>
+        <%= form_tag budget_investments_path(@budget), method: :get, class: "budget-proposals-search" do %>
+          <% if @heading.present? && !@budget.single_heading? %>
+            <%= hidden_field_tag :heading_id, @heading.id %>
+          <% end %>
+          <%= hidden_field_tag :filter, params[:filter].presence || "all" %>
+          <%= hidden_field_tag :view, params[:view] if params[:view].present? %>
+          <%= hidden_field_tag :order, params[:order] if params[:order].present? %>
+          <label class="show-for-sr" for="budget_proposals_search">
+            <%= t("budgets.investments.index.search_form.title") %>
+          </label>
+          <input type="search"
+                 id="budget_proposals_search"
+                 name="search"
+                 value="<%= params[:search] %>"
+                 placeholder="<%= t("budgets.investments.index.proposals_search_placeholder") %>">
+          <button type="submit"><%= t("budgets.investments.index.search_form.button") %></button>
+        <% end %>
+      </div>
+
+      <% if valid_filters.any? %>
+        <div class="budget-proposals-box">
+          <h2 id="budget-proposals-status"><%= t("budgets.investments.index.status") %></h2>
+          <div class="budget-proposals-chips" role="group" aria-labelledby="budget-proposals-status">
+            <%= link_to t("budgets.investments.index.filter_all"),
+                        current_path_with_query_params(filter: "all", page: 1),
+                        class: ("is-active" if @current_filter.blank?) %>
+            <% valid_filters.each do |filter| %>
+              <%= link_to t("budgets.investments.index.filters.#{filter}"),
+                          current_path_with_query_params(filter: filter, page: 1),
+                          class: ("is-active" if filter == @current_filter) %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @categories.any? %>
+        <div class="budget-proposals-box">
+          <h2 id="budget-proposals-categories"><%= t("shared.tags_cloud.categories") %></h2>
+          <div class="budget-proposals-chips" role="group" aria-labelledby="budget-proposals-categories">
+            <% @categories.each do |category| %>
+              <%= link_to category.name,
+                          current_path_with_query_params(search: category.name, page: 1),
+                          class: ("is-active" if params[:search] == category.name) %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </aside>
+  </div>
+</section>
+<% end %>

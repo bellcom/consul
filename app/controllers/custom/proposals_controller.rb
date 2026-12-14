@@ -1,4 +1,4 @@
-require_dependency Rails.root.join("app", "controllers", "proposals_controller").to_s
+load Rails.root.join("app", "controllers", "proposals_controller.rb")
 
 class ProposalsController < ApplicationController
   prepend_before_action :load_hidden_proposal_for_author_or_staff,

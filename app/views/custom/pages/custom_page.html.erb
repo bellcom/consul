@@ -1,0 +1,33 @@
+<% provide :title, @custom_page.title %>
+<%= content_for :body_class, "custom-page" %>
+
+<% if @custom_page.faq? %>
+  <% provide :main_class, "faq-page" %>
+  <%= render "pages/faq", page: @custom_page %>
+<% elsif @custom_page.vote_guide? %>
+  <% provide :main_class, "vote-guide-page" %>
+  <%= render "pages/vote_guide", page: @custom_page %>
+<% else %>
+  <div class="row margin-top">
+    <div class="small-12 medium-9 column">
+      <h1><%= @custom_page.title %></h1>
+      <% if @custom_page.subtitle.present? %>
+        <h2><%= @custom_page.subtitle %></h2>
+      <% end %>
+
+      <%= auto_link_already_sanitized_html AdminWYSIWYGSanitizer.new.sanitize(@custom_page.content) %>
+    </div>
+
+    <% if @custom_page.print_content_flag %>
+      <div class="small-12 medium-3 column">
+        <%= render "/shared/print" %>
+      </div>
+    <% end %>
+
+    <% if @cards.any? %>
+      <div class="small-12 column">
+        <%= render "shared/cards", cards: @cards %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,37 @@
+<% phase = budget.current_phase %>
+<% if phase.present? %>
+<% image = budget.image&.attachment&.attached? ? budget.image : nil %>
+<% image ||= phase.image if phase.image&.attachment&.attached? %>
+<% amount = budget.headings.sum(:price).to_i %>
+
+<article class="budgets-overview-card">
+  <div class="budgets-overview-photo">
+    <% if image %>
+      <%= image_tag image.variant(:large), alt: image.title.presence || budget.name %>
+    <% end %>
+  </div>
+
+  <div class="budgets-overview-body">
+    <span class="budgets-overview-phase"><%= phase.name %></span>
+    <h2><%= link_to budget.name, budget %></h2>
+
+    <% if phase.description.present? %>
+      <p><%= truncate(strip_tags(phase.description.to_s), length: 160) %></p>
+    <% end %>
+
+    <div class="budgets-overview-actions">
+      <% if amount.positive? && !budget.hide_money? %>
+        <span class="budgets-overview-amount"><%= budget.formatted_amount(amount) %></span>
+      <% end %>
+
+      <% if phase.main_link_text.present? && phase.main_link_url.present? %>
+        <%= link_to phase.main_link_text, phase.main_link_url, class: "budgets-overview-action" %>
+      <% elsif budget.finished? %>
+        <%= link_to t("budgets.index.see_results"), budget_results_path(budget), class: "budgets-overview-action" %>
+      <% else %>
+        <%= link_to t("budgets.index.view_budget"), budget, class: "budgets-overview-action" %>
+      <% end %>
+    </div>
+  </div>
+</article>
+<% end %>

@@ -1,0 +1,42 @@
+<% budget = investment.budget %>
+<% voted = ballot.has_investment?(investment) %>
+<% reason = investment.reason_for_not_being_ballotable_by(current_user, ballot) unless voted %>
+<% assigned_heading = ballot.heading_for_group(investment.group) %>
+<% explainable_reason = reason if reason.present? && [:not_logged_in, :organization, :not_enough_money].exclude?(reason) %>
+<% cannot_vote_text = if explainable_reason
+                        t("budgets.ballots.reasons_for_not_balloting.#{explainable_reason}",
+                          verify_account: link_to_verify_account,
+                          my_heading: (if investment.heading
+                                        link_to(investment.heading.name,
+                                                budget_investments_path(budget, heading_id: investment.heading_id))
+                                      end),
+                          change_ballot: link_to(t("budgets.ballots.reasons_for_not_balloting.change_ballot"),
+                                                 budget_ballot_path(budget)),
+                          heading_link: heading_link(assigned_heading, budget))
+                      end %>
+
+<% if !current_user || current_user.organization? || (reason.present? && reason != :not_enough_money) %>
+  <%= render Shared::ParticipationNotAllowedComponent.new(investment, cannot_vote_text: cannot_vote_text) %>
+<% elsif voted %>
+  <%= button_to t("budgets.investments.index.vote_in_cart"),
+                budget_ballot_line_path(budget, id: investment.id),
+                method: :delete,
+                remote: true,
+                class: "budget-vote-button is-in-cart",
+                form_class: "budget-vote-form",
+                params: { investments_ids: investment_ids },
+                aria: { label: t("budgets.ballots.show.remove_label", investment: investment.title) } %>
+<% elsif reason == :not_enough_money %>
+  <button type="button" class="budget-vote-button is-disabled" disabled>
+    <%= t("budgets.investments.index.vote_over_budget") %>
+  </button>
+<% else %>
+  <%= button_to t("budgets.investments.index.vote_add"),
+                budget_ballot_lines_path(budget, investment_id: investment.id),
+                method: :post,
+                remote: true,
+                class: "budget-vote-button",
+                form_class: "budget-vote-form",
+                params: { investments_ids: investment_ids },
+                aria: { label: t("budgets.investments.investment.add_label", investment: investment.title) } %>
+<% end %>

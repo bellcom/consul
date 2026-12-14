@@ -1,0 +1,97 @@
+<% provide :main_class, "budget-investment-new" %>
+
+<section class="budget-proposal-new">
+  <div class="budget-proposal-new-head">
+    <div>
+      <p class="budget-proposal-new-crumb">
+        <%= link_to budget.name, budget_path(budget) %>
+        <span aria-hidden="true">/</span>
+        <%= link_to t("budgets.investments.index.breadcrumb"), budget_investments_path(budget) %>
+        <span aria-hidden="true">/</span>
+        <%= t("budgets.investments.form.breadcrumb") %>
+      </p>
+
+      <h1><%= t("budgets.investments.form.title") %></h1>
+      <p class="budget-proposal-new-ingress"><%= t("budgets.investments.form.introduction") %></p>
+
+      <dl class="budget-proposal-facts">
+        <% fact_items.each do |label, value| %>
+          <div>
+            <dt><%= label %></dt>
+            <dd><%= value %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+
+    <% if drawing? %>
+      <%= helpers.image_tag helpers.image_path_for("budget_investment_new.png"), class: "budget-proposal-new-drawing", alt: "" %>
+    <% end %>
+  </div>
+
+  <%= render Budgets::Investments::FormComponent.new(investment, url: budget_investments_path(budget), grouped: true) %>
+</section>
+
+<script>
+  (function() {
+    var root = document.querySelector(".budget-proposal-new");
+    if (!root) return;
+
+    function fieldValue(input) {
+      if (window.CKEDITOR && input.id && CKEDITOR.instances[input.id]) {
+        return CKEDITOR.instances[input.id].getData() || "";
+      }
+      return input.value || "";
+    }
+
+    function updateCount(field) {
+      var input = field.querySelector("input[maxlength], textarea[maxlength]");
+      var counter = field.querySelector(".budget-proposal-count");
+      if (!input || !counter) return;
+      counter.textContent = fieldValue(input).length + " / " + input.getAttribute("maxlength");
+    }
+
+    function updateCounts() {
+      root.querySelectorAll(".budget-proposal-field").forEach(updateCount);
+    }
+
+    root.addEventListener("input", function(event) {
+      var field = event.target.closest(".budget-proposal-field");
+      if (field) updateCount(field);
+    });
+
+    if (window.CKEDITOR) {
+      CKEDITOR.on("instanceReady", function(event) {
+        event.editor.on("change", updateCounts);
+        updateCounts();
+      });
+    }
+
+    function selectedTags() {
+      var input = root.querySelector("input.js-tag-list");
+      if (!input) return [];
+      return input.value.split(",").map(function(tag) {
+        return tag.trim().replace(/^"|"$/g, "");
+      }).filter(Boolean);
+    }
+
+    function syncTags() {
+      var names = selectedTags();
+      root.querySelectorAll(".js-add-tag-link").forEach(function(link) {
+        var selected = names.indexOf(link.textContent.trim()) >= 0;
+        link.classList.toggle("is-selected", selected);
+        link.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    }
+
+    document.addEventListener("click", function(event) {
+      if (event.target.closest(".js-add-tag-link")) setTimeout(syncTags, 0);
+    }, true);
+
+    var tagInput = root.querySelector("input.js-tag-list");
+    if (tagInput) tagInput.addEventListener("input", syncTags);
+
+    updateCounts();
+    syncTags();
+  })();
+</script>

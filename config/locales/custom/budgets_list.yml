@@ -2,6 +2,112 @@ da:
   budgets:
     index:
       view_budget: Se budget
+      overview_eyebrow: Oversigt
+      overview_title: Alle deltagerbudgetter
+      overview_introduction: Find deltagerbudgetterne i Oplandet. Er der et i gang i dit område, kan du foreslå projekter og stemme.
+      filters: Filtrér deltagerbudgetter
+      filter_all: Alle
+      filter_open: Aktive
+      filter_finished: Afsluttede
+    show:
+      phase_status: "Fase %{number} · %{name}"
+      process: "Proces · klik på en fase"
+      phase_from: "Fra %{date}"
+      see_proposals: Se forslag
+      go_to_ballot: Gå til afstemningen
+      involvement_title: Sådan har borgerne været med
+      involvement_introduction: Hvert trin viser, hvordan borgerne er blevet inddraget, og hvad der kom ud af det.
+      next_step: Næste skridt
+      phase_months:
+        - jan.
+        - feb.
+        - mar.
+        - apr.
+        - maj
+        - jun.
+        - jul.
+        - aug.
+        - sep.
+        - okt.
+        - nov.
+        - dec.
+      proposals_submitted: Forslag indsendt
+      proposals_submitted_detail: Borgerne stillede forslag på sitet.
+      proposals_selected: Forslag til afstemning
+      proposals_selected_detail: Forslagene blev gennemgået og samlet.
+      people_voted: Har stemt
+      people_voted_detail: Borgere der har afgivet deres stemme.
+    investments:
+      index:
+        proposals_title: "Forslag til %{name}"
+        breadcrumb: Forslag
+        proposals_count: "%{count} forslag"
+        proposals_theme: "til %{theme}"
+        proposals_budget: "Budget: %{amount}"
+        proposals_search_placeholder: Søg i forslag
+        status: Status
+        filter_all: Alle
+        view_cards: Kort
+        view_list: Liste
+        sort: "Sortér:"
+        read_more: Læs mere →
+        empty: Der er ingen forslag.
+        vote_title: "Stem på forslagene i %{name}"
+        vote_breadcrumb: Afstemning
+        vote_introduction: Læg de forslag, du helst vil se realiseret, i din kurv, indtil budgettet er brugt. Du kan ændre dine valg, så længe afstemningen er åben.
+        vote_add: Læg i kurv
+        vote_in_cart: "✓ I kurven"
+        vote_over_budget: Over budget
+        vote_cart: Din kurv
+        vote_remaining: "%{amount} tilbage"
+        vote_spent: "Brugt: %{amount}"
+        vote_empty: Kurven er tom
+        vote_remove: Fjern
+        vote_remove_label: "Fjern %{title}"
+        vote_saved: "Din stemme gemmes automatisk. Du kan ændre den indtil %{date}."
+        vote_saved_open: Din stemme gemmes automatisk. Du kan ændre den, så længe afstemningen er åben.
+        vote_choose_heading: Vælg et område for at se din kurv.
+      form:
+        breadcrumb: Opret forslag
+        introduction: Beskriv din idé, så andre i området kan forstå den. Kommunen og fællesrådet gennemgår alle forslag, før der stemmes.
+        area: Område
+        theme: Tema
+        budget: Budget
+        deadline: Frist
+        idea: Din idé
+        required_badge: Skal udfyldes
+        optional_badge: Valgfrit
+        media: Billede og dokumenter
+        place: Hvor skal det ligge?
+        categories: Kategorier
+        title_help: Kort og konkret, fx "Shelter og bålplads ved søen".
+        description_help: Hvad vil du lave, hvem får glæde af det, og hvad cirka koster det?
+        choose_categories: Vælg de kategorier, der passer
+        submit: Opret forslag
+    results:
+      title: "Resultat af deltagerbudgettet i %{name}"
+      breadcrumb: Resultater
+      proposal: Forslag
+      votes: Stemmer
+      price: Pris
+      remaining: Tilbage i budgettet
+      too_expensive: For dyrt til resten
+      explanation: Forslagene finansieres i rækkefølge efter flest stemmer. Et forslag, der koster mere end det resterende beløb, springes over, og det næste forsøges.
+      link_all: Alle forslag
+      link_unfeasible: Kan ikke gennemføres
+      link_unselected: Ikke udvalgt til afstemning
+    executions:
+      title: "Følg projekterne i %{name}"
+      introduction:
+        one: Her kan du se, hvor langt det valgte projekt er, og hvad der er sket for nylig.
+        other: "Her kan du se, hvor langt de %{count} valgte projekter er, og hvad der er sket for nylig."
+      realized: projekter bliver realiseret
+      latest_news: "Seneste nyt:"
+      see_project: "Se projektet →"
+      see_project_label: "Se projektet %{title}"
+      filter_all: Alle
+      status_label: "Status: %{status}"
+      empty: Ingen projekter med den status.
   custom:
     homepage:
       now: Lige nu
@@ -9,11 +115,198 @@ da:
       previous: Tidligere deltagerbudgetter
       see_all: Se alle →
       footer_panorama_hint: Panorama over footeren. Et bredt billede, højden tilpasses automatisk.
+      budgets_overview_hint: Tegning ved siden af overskriften på siden Alle deltagerbudgetter.
+      budget_involvement_hint: Tegning på linjen med overskriften Sådan har borgerne været med.
+      budget_investments_hint: Tegning ved siden af overskriften på forslagssiden.
+      budget_ballot_hint: Tegning ved siden af overskriften på afstemningssiden.
+      budget_results_hint: Tegning ved siden af overskriften på resultatsiden.
+      budget_executions_hint: Tegning ved siden af overskriften på siden Følg projekterne.
+      budget_faq_hint: Tegning ved siden af overskriften på siden Hvad er et deltagerbudget.
+      budget_vote_guide_hint: Tegning ved siden af overskriften på siden Sådan stemmer man.
+      budget_investment_new_hint: Tegning ved siden af overskriften på siden Opret forslag.
+  admin:
+    budgets:
+      edit:
+        involvement_title: Sådan har borgerne været med
+        involvement_help: Bokse med dato, ikon og tekst. Tallene for forslag og stemmer tælles automatisk og skal ikke skrives her.
+        involvement_add: Tilføj en boks
+        involvement_remove: Fjern boksen
+        involvement_date: Dato
+        involvement_card_title: Overskrift
+        involvement_card_text: Tekst
+        involvement_icon: Ikon
+        involvement_icon_blank: Intet ikon
+        involvement_icons:
+          information: Information
+          meeting: Borgermøde
+          workshop: Workshop
+        involvement_next_label: Lille overskrift
+        involvement_next_label_hint: Teksten øverst i den grønne boks. Tomt felt bruger "Næste skridt".
+        involvement_next_title: Næste skridt
+        involvement_next_help: Den grønne boks ved siden af kortene. Den vises, når lille overskrift, overskrift eller tekst er udfyldt.
+        involvement_next_heading: Overskrift
+        involvement_next_text: Tekst
+        involvement_next_link_text: Linktekst
+        involvement_next_link_url: Link
+    budget_phases:
+      edit:
+        secondary_link_text: Link tekst til knap 2
+        secondary_link_url: Linket tager dig til for knap 2
+        secondary_call_to_action_description: Knap 2 vises ved siden af den første, med en kant og uden fyld. Udfyld begge felter.
+    site_customization:
+      pages:
+        faq:
+          eyebrow: Lille overskrift
+          introduction: Indledning
+          steps_heading: Overskrift over trinnene
+          steps_title: Fra idé til virkelighed
+          steps_help: Hvert trin har et nummer, en titel og en kort tekst. De første fem trin får ikonerne fra designet. Fluebenet giver trinnet en grøn baggrund.
+          step_add: Tilføj et trin
+          step_remove: Fjern trinnet
+          step_title: Titel
+          step_body: Tekst
+          position: Rækkefølge
+          highlighted: Fremhæv trinnet
+          questions_title: Spørgsmål
+          questions_help: Spørgsmålene vises som en liste, der kan foldes ud. Det første spørgsmål er åbent.
+          question_add: Tilføj et spørgsmål
+          question_remove: Fjern spørgsmålet
+          question: Spørgsmål
+          answer: Svar
+        vote:
+          tally_heading: Overskrift over eksemplet
+          tally_body: Forklaring
+          tally_hint: Bemærkning under tabellen
+          steps_help: Hvert trin har et nummer, en titel, en tekst og et skærmbillede. Bredde styrer, hvor stort billedet vises.
+          image_width: Bredde
+          screenshot: Skærmbillede
+          image_alt: Billedtekst til skærmlæsere
+          widths:
+            wide: Bred
+            strip: Smal stribe
+            narrow: Smal
+          examples_title: Eksempel på optælling
+          examples_help: Rækkerne i tabellen. Et flueben betyder, at forslaget får penge. Uden flueben vises rækken med den røde baggrund.
+          example_add: Tilføj en række
+          example_remove: Fjern rækken
+          number: Nr.
+          funded: Får penge
+          votes: Stemmer
+          price: Pris
+          remainder: Tilbage i budgettet
+          gets_money: Får penge
+          skipped: Springes over
 
 en:
   budgets:
     index:
       view_budget: View budget
+      overview_eyebrow: Overview
+      overview_title: All participatory budgets
+      overview_introduction: Find the participatory budgets in the surrounding area. If one is open where you live, you can suggest projects and vote.
+      filters: Filter participatory budgets
+      filter_all: All
+      filter_open: Active
+      filter_finished: Finished
+    show:
+      phase_status: "Phase %{number} · %{name}"
+      process: "Process · click a phase"
+      phase_from: "From %{date}"
+      see_proposals: See proposals
+      go_to_ballot: Go to the vote
+      involvement_title: How residents have taken part
+      involvement_introduction: Each step shows how residents were involved, and what came out of it.
+      next_step: Next step
+      phase_months:
+        - Jan.
+        - Feb.
+        - Mar.
+        - Apr.
+        - May
+        - June
+        - July
+        - Aug.
+        - Sep.
+        - Oct.
+        - Nov.
+        - Dec.
+      proposals_submitted: Proposals submitted
+      proposals_submitted_detail: Residents submitted proposals on the site.
+      proposals_selected: Proposals for the vote
+      proposals_selected_detail: The proposals were reviewed and grouped.
+      people_voted: Have voted
+      people_voted_detail: Residents who have cast a vote.
+    investments:
+      index:
+        proposals_title: "Proposals for %{name}"
+        breadcrumb: Proposals
+        proposals_count: "%{count} proposals"
+        proposals_theme: "for %{theme}"
+        proposals_budget: "Budget: %{amount}"
+        proposals_search_placeholder: Search proposals
+        status: Status
+        filter_all: All
+        view_cards: Cards
+        view_list: List
+        sort: "Sort:"
+        read_more: Read more →
+        empty: There are no proposals.
+        vote_title: "Vote on the proposals in %{name}"
+        vote_breadcrumb: Vote
+        vote_introduction: Add the proposals you most want to see happen to your cart, until the budget is used. You can change your choices while voting is open.
+        vote_add: Add to cart
+        vote_in_cart: "✓ In the cart"
+        vote_over_budget: Over budget
+        vote_cart: Your cart
+        vote_remaining: "%{amount} left"
+        vote_spent: "Used: %{amount}"
+        vote_empty: The cart is empty
+        vote_remove: Remove
+        vote_remove_label: "Remove %{title}"
+        vote_saved: "Your vote is saved automatically. You can change it until %{date}."
+        vote_saved_open: Your vote is saved automatically. You can change it while voting is open.
+        vote_choose_heading: Choose an area to see your cart.
+      form:
+        breadcrumb: Create proposal
+        introduction: Describe your idea so other people in the area can understand it. The municipality and the local council review every proposal before the vote.
+        area: Area
+        theme: Theme
+        budget: Budget
+        deadline: Deadline
+        idea: Your idea
+        required_badge: Required
+        optional_badge: Optional
+        media: Image and documents
+        place: Where should it be?
+        categories: Categories
+        title_help: Short and concrete, for example "Shelter and a fire pit by the lake".
+        description_help: What do you want to make, who will enjoy it, and roughly what does it cost?
+        choose_categories: Choose the categories that fit
+        submit: Create proposal
+    results:
+      title: "Result of the participatory budget in %{name}"
+      breadcrumb: Results
+      proposal: Proposal
+      votes: Votes
+      price: Price
+      remaining: Left in the budget
+      too_expensive: Too expensive for the rest
+      explanation: Proposals are funded in order of most votes. A proposal that costs more than the amount left is skipped, and the next one is tried.
+      link_all: All proposals
+      link_unfeasible: Cannot be carried out
+      link_unselected: Not selected for the vote
+    executions:
+      title: "Follow the projects in %{name}"
+      introduction:
+        one: See how far the selected project has come, and what has happened recently.
+        other: "See how far the %{count} selected projects have come, and what has happened recently."
+      realized: projects will be carried out
+      latest_news: "Latest news:"
+      see_project: "See the project →"
+      see_project_label: "See the project %{title}"
+      filter_all: All
+      status_label: "Status: %{status}"
+      empty: No projects with that status.
   custom:
     homepage:
       now: Right now
@@ -21,3 +314,84 @@ en:
       previous: Previous participatory budgets
       see_all: See all →
       footer_panorama_hint: Panorama above the footer. A wide image; the height adjusts automatically.
+      budgets_overview_hint: Drawing beside the heading on the all participatory budgets page.
+      budget_involvement_hint: Drawing on the same line as the heading about how residents have taken part.
+      budget_investments_hint: Drawing beside the heading on the proposals page.
+      budget_ballot_hint: Drawing beside the heading on the voting page.
+      budget_results_hint: Drawing beside the heading on the results page.
+      budget_executions_hint: Drawing beside the heading on the follow-projects page.
+      budget_faq_hint: Drawing beside the heading on the participatory budget explainer page.
+      budget_vote_guide_hint: Drawing beside the heading on the how-to-vote page.
+      budget_investment_new_hint: Drawing beside the heading on the create proposal page.
+  admin:
+    budgets:
+      edit:
+        involvement_title: How residents have taken part
+        involvement_help: Boxes with a date, an icon and text. Proposal and vote counts are calculated and are not written here.
+        involvement_add: Add a box
+        involvement_remove: Remove the box
+        involvement_date: Date
+        involvement_card_title: Heading
+        involvement_card_text: Text
+        involvement_icon: Icon
+        involvement_icon_blank: No icon
+        involvement_icons:
+          information: Information
+          meeting: Meeting
+          workshop: Workshop
+        involvement_next_label: Small heading
+        involvement_next_label_hint: The text at the top of the green box. An empty field uses "Next step".
+        involvement_next_title: Next step
+        involvement_next_help: The green box beside the cards. It is shown when the small heading, heading or text is filled in.
+        involvement_next_heading: Heading
+        involvement_next_text: Text
+        involvement_next_link_text: Link text
+        involvement_next_link_url: Link
+    budget_phases:
+      edit:
+        secondary_link_text: Link text for button 2
+        secondary_link_url: Link for button 2
+        secondary_call_to_action_description: Button 2 appears beside the first one, with an outline and no fill. Fill in both fields.
+    site_customization:
+      pages:
+        faq:
+          eyebrow: Small heading
+          introduction: Introduction
+          steps_heading: Heading above the steps
+          steps_title: From idea to reality
+          steps_help: Each step has a number, a title and a short text. The first five steps use the icons from the design. The checkbox gives the step a green background.
+          step_add: Add a step
+          step_remove: Remove the step
+          step_title: Title
+          step_body: Text
+          position: Order
+          highlighted: Highlight the step
+          questions_title: Questions
+          questions_help: The questions appear as a list that can be expanded. The first question is open.
+          question_add: Add a question
+          question_remove: Remove the question
+          question: Question
+          answer: Answer
+        vote:
+          tally_heading: Heading above the example
+          tally_body: Explanation
+          tally_hint: Note under the table
+          steps_help: Each step has a number, a title, a text and a screenshot. Width controls how large the picture is shown.
+          image_width: Width
+          screenshot: Screenshot
+          image_alt: Text for screen readers
+          widths:
+            wide: Wide
+            strip: Thin strip
+            narrow: Narrow
+          examples_title: Counting example
+          examples_help: The rows in the table. A tick means the proposal receives money. Without a tick, the row has the red background.
+          example_add: Add a row
+          example_remove: Remove the row
+          number: No.
+          funded: Receives money
+          votes: Votes
+          price: Price
+          remainder: Left in the budget
+          gets_money: Receives money
+          skipped: Skipped

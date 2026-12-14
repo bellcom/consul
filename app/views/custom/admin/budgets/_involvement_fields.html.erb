@@ -1,0 +1,55 @@
+<div class="nested-fields">
+  <div class="row expanded">
+    <div class="small-12 medium-4 column">
+      <%= f.select :icon,
+                   [
+                     [t("admin.budgets.edit.involvement_icons.information"), "information"],
+                     [t("admin.budgets.edit.involvement_icons.meeting"), "meeting"],
+                     [t("admin.budgets.edit.involvement_icons.workshop"), "workshop"]
+                   ],
+                   {
+                     include_blank: t("admin.budgets.edit.involvement_icon_blank"),
+                     label: t("admin.budgets.edit.involvement_icon")
+                   } %>
+    </div>
+
+    <div class="small-12 medium-3 column end">
+      <%= link_to_remove_association t("admin.budgets.edit.involvement_remove"), f, class: "delete" %>
+    </div>
+  </div>
+
+  <% Setting.enabled_locales.each do |locale| %>
+    <% translation = f.object.translations.detect { |item| item.locale.to_s == locale.to_s } %>
+    <% translation ||= f.object.translations.build(locale: locale).tap(&:mark_for_destruction) %>
+    <div class="translatable-fields js-globalize-attribute <%= highlight_translation_html_class %>"
+         style="<%= display_translation_style(f.object, locale) %>"
+         data-locale="<%= locale %>">
+      <%= f.fields_for :translations, translation do |translations_form| %>
+        <%= translations_form.hidden_field :id if translation.persisted? %>
+        <%= translations_form.hidden_field :locale, value: locale %>
+        <%= translations_form.hidden_field :_destroy,
+                                            value: !enabled_locale?(f.object, locale),
+                                            data: { locale: locale } %>
+
+        <div class="row expanded">
+          <div class="small-12 medium-4 column">
+            <%= translations_form.text_field :date_label, label: t("admin.budgets.edit.involvement_date") %>
+          </div>
+          <div class="small-12 medium-8 column end">
+            <%= translations_form.text_field :title, label: t("admin.budgets.edit.involvement_card_title") %>
+          </div>
+        </div>
+        <div class="row expanded">
+          <div class="small-12 medium-9 large-8 column end">
+            <%= translations_form.text_area :description,
+                                             rows: 3,
+                                             label: t("admin.budgets.edit.involvement_card_text") %>
+          </div>
+        </div>
+        <%# Returning nil stops the last closing tags from being escaped and printed. %>
+        <% nil %>
+      <% end %>
+    </div>
+  <% end %>
+  <hr>
+</div>

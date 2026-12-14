@@ -1,0 +1,196 @@
+.budgets-list-index {
+  .budgets-overview {
+    padding: 28px 30px 34px;
+  }
+
+  .budgets-overview-intro {
+    align-items: flex-end;
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+  }
+
+  .budgets-overview-eyebrow {
+    color: #437c6e;
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .budgets-overview-intro h1 {
+    color: #265448;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.15;
+    margin: 8px 0 6px;
+  }
+
+  .budgets-overview-intro p {
+    color: #437c6e;
+    font-size: 18.5px;
+    margin: 6px 0 4px;
+    max-width: 66ch;
+  }
+
+  .budgets-overview-drawing {
+    flex: none;
+    height: auto;
+    width: 230px;
+  }
+
+  .budgets-overview-filters {
+    background: #fff;
+    border: 1px solid rgba(35, 48, 42, 0.14);
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 2px;
+    margin-top: 14px;
+    padding: 4px;
+
+    a {
+      border-radius: 999px;
+      color: #437c6e;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      text-decoration: none;
+
+      &.is-active {
+        background: #437c6e;
+        color: #fff;
+      }
+    }
+  }
+
+  .budgets-overview-map {
+    border: 1px solid rgba(38, 84, 72, 0.15);
+    border-radius: 20px;
+    height: 480px;
+    margin: 22px 0;
+    overflow: hidden;
+
+    .map-icon {
+      background: #fe9b02;
+    }
+  }
+
+  .budgets-overview-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .budgets-overview-card {
+    background: #fff;
+    border: 1px solid rgba(35, 48, 42, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px -18px rgba(35, 48, 42, 0.45);
+    color: #265448;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .budgets-overview-photo {
+    background: linear-gradient(165deg, #e6f0ed 0%, #cfe3dd 100%);
+    min-height: 118px;
+
+    img {
+      display: block;
+      height: 118px;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+
+  .budgets-overview-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px 18px 18px;
+
+    h2 {
+      font-size: 18px;
+      margin: 0;
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+
+    p {
+      color: #437c6e;
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+
+  .budgets-overview-phase {
+    align-self: flex-start;
+    background: #cfe3dd;
+    border-radius: 999px;
+    color: #265448;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    text-transform: uppercase;
+  }
+
+  .budgets-overview-actions {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .budgets-overview-amount {
+    color: #265448;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .budgets-overview-action {
+    background: transparent;
+    border: 1px solid #437c6e;
+    border-radius: 999px;
+    color: #437c6e;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: auto;
+    padding: 8px 14px;
+    text-decoration: none;
+  }
+
+  .budgets-overview-empty {
+    color: #437c6e;
+    margin: 22px 0 0;
+  }
+
+  @media (max-width: 880px) {
+    .budgets-overview-intro,
+    .budgets-overview-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .budgets-overview-intro {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .budgets-overview-drawing {
+      width: 180px;
+    }
+
+    .budgets-overview-intro h1 {
+      font-size: 26px;
+    }
+  }
+}

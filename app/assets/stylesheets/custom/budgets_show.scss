@@ -1,0 +1,419 @@
+.budget-show {
+  .budget-landing {
+    padding: 28px 30px 34px;
+  }
+
+  .budget-landing-crumb {
+    color: #437c6e;
+    font-size: 14px;
+    margin: 0 0 6px;
+
+    a {
+      color: inherit;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    span {
+      margin: 0 4px;
+    }
+  }
+
+  .budget-landing-top {
+    align-items: start;
+    display: grid;
+    gap: 26px;
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .budget-landing-copy h1 {
+    color: #265448;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.15;
+    margin: 8px 0 6px;
+  }
+
+  .budget-landing-ingress {
+    color: #437c6e;
+    font-size: 18.5px;
+    max-width: 66ch;
+
+    p {
+      color: inherit;
+      font-size: inherit;
+      margin: 6px 0 4px;
+    }
+  }
+
+  .budget-landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .budget-landing-action {
+    background: #437c6e;
+    border: 1px solid #437c6e;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 19px;
+    text-decoration: none;
+
+    &:hover {
+      background: #265448;
+      border-color: #265448;
+      color: #fff;
+    }
+
+    &.is-secondary {
+      background: transparent;
+      color: #437c6e;
+
+      &:hover {
+        background: #437c6e;
+        color: #fff;
+      }
+    }
+  }
+
+  .budget-landing-note {
+    color: #437c6e;
+    font-size: 14.5px;
+    margin: 12px 0 0;
+    max-width: 66ch;
+  }
+
+  .budget-landing-photo {
+    background: linear-gradient(165deg, #e6f0ed 0%, #cfe3dd 100%);
+    border-radius: 18px;
+    height: 220px;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+
+    img {
+      display: block;
+      height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    figcaption {
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 6px;
+      bottom: 10px;
+      color: #3c473d;
+      font-size: 11px;
+      font-weight: 600;
+      left: 10px;
+      padding: 3px 9px;
+      position: absolute;
+    }
+  }
+
+  .budget-landing-stepshead {
+    color: #437c6e;
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin: 26px 0 14px;
+    text-transform: uppercase;
+  }
+
+  .budget-process {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 8px;
+  }
+
+  .budget-process-step {
+    align-items: center;
+    appearance: none;
+    background: #437c6e;
+    border: 0;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex: 1;
+    font: inherit;
+    gap: 10px;
+    min-height: 66px;
+    min-width: 0;
+    padding: 10px 26px 10px 32px;
+    text-align: left;
+
+    &:first-child {
+      border-radius: 12px 0 0 12px;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+      padding-left: 16px;
+    }
+
+    &:last-child {
+      border-radius: 0 12px 12px 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18px 50%);
+    }
+
+    &.is-current {
+      background: #fbb542;
+      color: #265448;
+    }
+
+    &.is-upcoming {
+      background: #cfe3dd;
+      color: #437c6e;
+    }
+
+    &[aria-pressed="true"] {
+      box-shadow: inset 0 -5px 0 #fe9b02;
+    }
+
+    &.is-current[aria-pressed="true"] {
+      box-shadow: inset 0 -5px 0 #265448;
+    }
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #fe9b02;
+      outline-offset: -3px;
+    }
+
+    b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    small {
+      display: block;
+      font-size: 12px;
+      line-height: 1.3;
+      opacity: 0.85;
+    }
+
+    > span {
+      min-width: 0;
+    }
+  }
+
+  .budget-process.is-wrapped {
+    display: grid;
+    gap: 8px 4px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    .budget-process-step {
+      border-radius: 0;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+      padding: 10px 26px 10px 32px;
+    }
+
+    .budget-process-step:first-child {
+      border-radius: 12px 0 0 12px;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+      padding-left: 16px;
+    }
+
+    .budget-process-step:last-child {
+      border-radius: 0 12px 12px 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18px 50%);
+    }
+  }
+
+  .budget-process-mark {
+    align-items: center;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    display: grid;
+    flex: none;
+    font-size: 13px;
+    font-weight: 700;
+    height: 28px;
+    place-items: center;
+    width: 28px;
+  }
+
+  .budget-involvement {
+    margin-top: 26px;
+  }
+
+  .budget-involvement-head {
+    align-items: flex-end;
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    h2 {
+      color: #265448;
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+
+    p {
+      color: #437c6e;
+      margin: 0;
+      max-width: 66ch;
+    }
+  }
+
+  .budget-involvement-layout {
+    margin-top: 14px;
+
+    &.has-aside {
+      align-items: stretch;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+
+    }
+  }
+
+  .budget-involvement-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0;
+  }
+
+  .budget-involvement-card {
+    background: #fff;
+    border: 1px solid rgba(35, 48, 42, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px -18px rgba(35, 48, 42, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+
+    svg {
+      height: 38px;
+      width: 38px;
+    }
+
+    h3 {
+      font-size: 14.5px;
+      margin: 0;
+    }
+
+    small {
+      color: #437c6e;
+      font-size: 12.5px;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+  }
+
+  .budget-involvement-date {
+    color: #437c6e;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .budget-involvement-drawing {
+    flex: none;
+    height: auto;
+    width: 230px;
+  }
+
+  .budget-next-step {
+    background: #265448;
+    border-radius: 12px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+
+    > span {
+      color: #fbb542;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      color: #fff;
+      font-size: 19px;
+      margin: 0;
+    }
+
+    p {
+      color: #ffe8c9;
+      font-size: 14.5px;
+      line-height: 1.5;
+      margin: 0;
+      white-space: pre-line;
+    }
+  }
+
+  .budget-next-step-action {
+    align-self: flex-start;
+    background: #fe9b02;
+    border: 1px solid #fe9b02;
+    border-radius: 999px;
+    color: #1d2b27;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: auto;
+    padding: 8px 14px;
+    text-decoration: none;
+  }
+
+  .budget-involvement-number {
+    color: #265448;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  @media (max-width: 880px) {
+    .budget-landing-top,
+    .budget-involvement-grid,
+    .budget-involvement-layout.has-aside {
+      grid-template-columns: 1fr;
+    }
+
+    .budget-involvement-head {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .budget-involvement-drawing {
+      width: 170px;
+    }
+
+    .budget-process,
+    .budget-process.is-wrapped {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .budget-process-step,
+    .budget-process-step:first-child,
+    .budget-process-step:last-child,
+    .budget-process.is-wrapped .budget-process-step,
+    .budget-process.is-wrapped .budget-process-step:first-child,
+    .budget-process.is-wrapped .budget-process-step:last-child {
+      border-radius: 10px;
+      clip-path: none;
+      padding: 10px 14px;
+    }
+  }
+}

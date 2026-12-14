@@ -1,0 +1,202 @@
+<% provide :title, @budget.name %>
+<% provide :main_class, "budget-show" %>
+
+<% content_for :canonical do %>
+  <%= render "shared/canonical", href: budget_url(@budget) %>
+<% end %>
+
+<% phase_date = ->(date) { "#{date.day}. #{t("budgets.show.phase_months")[date.month - 1]} #{date.year}" } %>
+<% phases = @budget.published_phases.to_a %>
+<% current = phases.find(&:current?) || phases.first %>
+<% current_index = phases.index(current) || 0 %>
+<% voter_ids = @budget.ballots.where(ballot_lines_count: 1..).distinct.pluck(:user_id) %>
+<% voter_ids += @budget.poll.voters.distinct.pluck(:user_id) if @budget.poll %>
+<% voters = voter_ids.compact.uniq.size %>
+<% proposals_count = @budget.investments.count %>
+<% selected_count = @budget.investments.selected.count %>
+<% photo = @budget.image if @budget.image&.attachment&.attached? %>
+<% photo ||= current.image if current&.image&.attachment&.attached? %>
+<% results_path = budget_results_path(@budget, heading_id: @budget.headings.pick(:id)) %>
+
+<section class="budget-landing" id="budget-landing">
+  <p class="budget-landing-crumb">
+    <%= link_to t("budgets.index.overview_title"), budgets_path %>
+    <span aria-hidden="true">/</span>
+    <%= @budget.name %>
+  </p>
+
+  <div class="budget-landing-top">
+    <div class="budget-landing-copy">
+      <% if phases.any? %>
+        <% phases.each do |phase| %>
+          <div class="budget-phase-copy" id="budget-phase-<%= phase.id %>" <%= "hidden" unless phase == current %>>
+            <h1><%= @budget.name %></h1>
+
+            <% if phase.description.present? %>
+              <div class="budget-landing-ingress"><%= wysiwyg(phase.description) %></div>
+            <% end %>
+
+            <div class="budget-landing-actions">
+              <% if phase.main_link_text.present? && phase.main_link_url.present? %>
+                <%= link_to phase.main_link_text, phase.main_link_url, class: "budget-landing-action" %>
+              <% elsif phase.kind == "accepting" && current_user&.level_two_or_three_verified? %>
+                <%= link_to t("budgets.investments.index.sidebar.create"), new_budget_investment_path(@budget), class: "budget-landing-action" %>
+              <% elsif phase.kind == "balloting" %>
+                <%= link_to t("budgets.show.go_to_ballot"), budget_ballot_path(@budget), class: "budget-landing-action" %>
+              <% elsif %w[reviewing_ballots finished].include?(phase.kind) && can?(:read_results, @budget) %>
+                <%= link_to t("budgets.show.see_results"), results_path, class: "budget-landing-action" %>
+              <% else %>
+                <%= link_to t("budgets.show.see_proposals"), budget_investments_path(@budget), class: "budget-landing-action" %>
+              <% end %>
+              <% if phase.secondary_link_text.present? && phase.secondary_link_url.present? %>
+                <%= link_to phase.secondary_link_text, phase.secondary_link_url, class: "budget-landing-action is-secondary" %>
+              <% end %>
+            </div>
+
+            <% if phase.kind == "accepting" && !current_user %>
+              <p class="budget-landing-note">
+                <%= sanitize(t("budgets.investments.index.sidebar.not_logged_in",
+                               sign_in: link_to_signin,
+                               sign_up: link_to_signup)) %>
+              </p>
+            <% elsif phase.kind == "accepting" && current_user && !current_user.level_two_or_three_verified? %>
+              <p class="budget-landing-note">
+                <%= sanitize(t("budgets.investments.index.sidebar.verified_only",
+                               verify: link_to_verify_account)) %>
+              </p>
+            <% end %>
+          </div>
+        <% end %>
+      <% else %>
+        <h1><%= @budget.name %></h1>
+      <% end %>
+    </div>
+
+    <% if photo %>
+      <figure class="budget-landing-photo">
+        <%= image_tag photo.variant(:large), alt: photo.title.presence || @budget.name %>
+        <% if photo.title.present? %>
+          <figcaption><%= photo.title %></figcaption>
+        <% end %>
+      </figure>
+    <% end %>
+  </div>
+
+  <% if phases.many? %>
+    <span class="budget-landing-stepshead"><%= t("budgets.show.process") %></span>
+    <div class="budget-process <%= "is-wrapped" if phases.size > 5 %>" role="group" aria-label="<%= t("budgets.show.process") %>">
+      <% phases.each do |phase| %>
+        <% phase_index = phases.index(phase) %>
+        <% step_class = if phase_index < current_index
+                           "is-done"
+                         elsif phase == current
+                           "is-current"
+                         else
+                           "is-upcoming"
+                         end %>
+        <button type="button"
+                class="budget-process-step <%= step_class %>"
+                aria-controls="budget-phase-<%= phase.id %>"
+                aria-pressed="<%= phase == current %>">
+          <span class="budget-process-mark" aria-hidden="true"><%= phase_index < current_index ? "✓" : phase_index + 1 %></span>
+          <span>
+            <b><%= phase.name %></b>
+            <% start_on = phase.starts_at&.to_date %>
+            <% finish_on = phase.ends_at&.to_date&.-(1.day) %>
+            <% if start_on.present? && finish_on.present? && finish_on >= start_on %>
+              <small><%= phase_date.call(start_on) %> – <%= phase_date.call(finish_on) %></small>
+            <% elsif start_on.present? %>
+              <small><%= t("budgets.show.phase_from", date: phase_date.call(start_on)) %></small>
+            <% end %>
+          </span>
+        </button>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% next_label = @budget.involvement_next_label.presence || t("budgets.show.next_step") %>
+  <% next_step_visible = @budget.involvement_next_label.present? || @budget.involvement_next_title.present? || @budget.involvement_next_text.present? %>
+  <% involvement_drawing = SiteCustomization::Image.image_for("budget_involvement.png") %>
+  <div class="budget-involvement">
+    <div class="budget-involvement-head">
+      <div>
+        <h2><%= t("budgets.show.involvement_title") %></h2>
+        <p><%= t("budgets.show.involvement_introduction") %></p>
+      </div>
+      <% if involvement_drawing %>
+        <%= image_tag image_path_for("budget_involvement.png"), class: "budget-involvement-drawing", alt: "" %>
+      <% end %>
+    </div>
+
+    <div class="budget-involvement-layout <%= "has-aside" if next_step_visible %>">
+    <div class="budget-involvement-grid">
+      <% @budget.involvements.each do |involvement| %>
+        <article class="budget-involvement-card">
+          <% if involvement.date_label.present? %>
+            <span class="budget-involvement-date"><%= involvement.date_label %></span>
+          <% end %>
+          <%= render "involvement_icon", icon: involvement.icon %>
+          <h3><%= involvement.title %></h3>
+          <% if involvement.description.present? %>
+            <small><%= involvement.description %></small>
+          <% end %>
+        </article>
+      <% end %>
+
+      <article class="budget-involvement-card">
+        <span class="budget-involvement-number"><%= number_with_delimiter(proposals_count) %></span>
+        <h3><%= t("budgets.show.proposals_submitted") %></h3>
+        <small><%= t("budgets.show.proposals_submitted_detail") %></small>
+      </article>
+
+      <article class="budget-involvement-card">
+        <span class="budget-involvement-number"><%= number_with_delimiter(selected_count) %></span>
+        <h3><%= t("budgets.show.proposals_selected") %></h3>
+        <small><%= t("budgets.show.proposals_selected_detail") %></small>
+      </article>
+
+      <article class="budget-involvement-card">
+        <span class="budget-involvement-number"><%= number_with_delimiter(voters) %></span>
+        <h3><%= t("budgets.show.people_voted") %></h3>
+        <small><%= t("budgets.show.people_voted_detail") %></small>
+      </article>
+    </div>
+
+    <% if next_step_visible %>
+      <aside class="budget-next-step">
+        <span><%= next_label %></span>
+        <% if @budget.involvement_next_title.present? %>
+          <h3><%= @budget.involvement_next_title %></h3>
+        <% end %>
+        <% if @budget.involvement_next_text.present? %>
+          <p><%= @budget.involvement_next_text %></p>
+        <% end %>
+        <% if @budget.involvement_next_link_text.present? && @budget.involvement_next_link_url.present? %>
+          <%= link_to @budget.involvement_next_link_text, @budget.involvement_next_link_url, class: "budget-next-step-action" %>
+        <% end %>
+      </aside>
+    <% end %>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    var root = document.getElementById("budget-landing");
+    if (!root) return;
+
+    root.querySelectorAll(".budget-process-step").forEach(function(button) {
+      button.addEventListener("click", function() {
+        var target = button.getAttribute("aria-controls");
+
+        root.querySelectorAll(".budget-phase-copy").forEach(function(panel) {
+          panel.hidden = panel.id !== target;
+        });
+
+        root.querySelectorAll(".budget-process-step").forEach(function(other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+      });
+    });
+  })();
+</script>

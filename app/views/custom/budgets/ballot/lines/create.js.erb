@@ -1,0 +1,3 @@
+$("#budget-vote-basket").html("<%= j render("budgets/investments/vote_basket", ballot: @ballot, heading: @heading, budget: @budget, investment_ids: @investment_ids) %>");
+
+<%= render "refresh_ballots", investment_ids: @investment_ids, ballot: @ballot %>

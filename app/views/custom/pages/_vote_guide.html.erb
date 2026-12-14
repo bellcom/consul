@@ -1,0 +1,89 @@
+<% drawing = SiteCustomization::Image.image_for("budget_vote_guide.png") %>
+
+<section class="vote-guide">
+  <div class="vote-guide-head">
+    <div>
+      <% if page.subtitle.present? %>
+        <p class="vote-guide-eyebrow"><%= page.subtitle %></p>
+      <% end %>
+      <h1><%= page.title %></h1>
+      <% if page.content.present? %>
+        <div class="vote-guide-intro"><%= simple_format(page.content) %></div>
+      <% end %>
+    </div>
+
+    <% if drawing %>
+      <%= image_tag image_path_for("budget_vote_guide.png"), class: "vote-guide-drawing", alt: "" %>
+    <% end %>
+  </div>
+
+  <% if page.steps_heading.present? %>
+    <p class="vote-guide-kicker"><%= page.steps_heading %></p>
+  <% end %>
+
+  <% if page.steps.any? %>
+    <div class="vote-guide-steps">
+      <% page.steps.each_with_index do |step, index| %>
+        <article class="vote-guide-step">
+          <div class="vote-guide-copy">
+            <span class="vote-guide-number"><%= index + 1 %></span>
+            <h2><%= step.title %></h2>
+            <% if step.body.present? %>
+              <p><%= step.body %></p>
+            <% end %>
+          </div>
+          <% if step.screenshot.attached? %>
+            <figure class="vote-guide-shot is-<%= step.image_width.presence || "wide" %>">
+              <%= image_tag step.screenshot, alt: step.image_alt.to_s %>
+            </figure>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if page.tally_heading.present? %>
+    <p class="vote-guide-kicker"><%= page.tally_heading %></p>
+  <% end %>
+  <% if page.tally_body.present? %>
+    <div class="vote-guide-tally"><%= simple_format(page.tally_body) %></div>
+  <% end %>
+
+  <% if page.examples.any? %>
+    <div class="vote-guide-tablewrap">
+      <table class="vote-guide-table">
+        <thead>
+          <tr>
+            <th class="is-num" scope="col"><%= t("admin.site_customization.pages.vote.number") %></th>
+            <th scope="col"><%= t("budgets.results.proposal") %></th>
+            <th class="is-num" scope="col"><%= t("budgets.results.votes") %></th>
+            <th class="is-num" scope="col"><%= t("budgets.results.price") %></th>
+            <th class="is-num" scope="col"><%= t("budgets.results.remaining") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% page.examples.each do |example| %>
+            <tr class="<%= "is-out" unless example.funded? %>">
+              <td class="is-num"><%= example.number %></td>
+              <td>
+                <% if example.funded? %>
+                  <span class="vote-guide-mark is-ok" aria-label="<%= t("admin.site_customization.pages.vote.gets_money") %>">✓</span>
+                <% else %>
+                  <span class="vote-guide-mark is-x" aria-label="<%= t("admin.site_customization.pages.vote.skipped") %>">–</span>
+                <% end %>
+                <%= example.title %>
+              </td>
+              <td class="is-num"><%= example.votes %></td>
+              <td class="is-num"><%= example.price %></td>
+              <td class="is-num"><%= example.remainder %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <% if page.tally_hint.present? %>
+    <p class="vote-guide-hint"><%= page.tally_hint %></p>
+  <% end %>
+</section>

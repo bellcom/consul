@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_14_133000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_trgm"
   enable_extension "plpgsql"
@@ -231,10 +231,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.boolean "allow_custom_content", default: false
     t.text "latitude"
     t.text "longitude"
+    t.integer "geozone_id"
     t.integer "max_ballot_lines", default: 1
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
-    t.integer "geozone_id"
     t.index ["geozone_id"], name: "index_budget_headings_on_geozone_id"
     t.index ["group_id"], name: "index_budget_headings_on_group_id"
   end
@@ -302,6 +302,26 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.index ["tsv"], name: "index_budget_investments_on_tsv", using: :gin
   end
 
+  create_table "budget_involvement_translations", force: :cascade do |t|
+    t.bigint "budget_involvement_id", null: false
+    t.string "locale", null: false
+    t.string "date_label"
+    t.string "title"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["budget_involvement_id", "locale"], name: "index_budget_involvement_translations_on_involvement_locale", unique: true
+  end
+
+  create_table "budget_involvements", force: :cascade do |t|
+    t.integer "budget_id", null: false
+    t.string "icon"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["budget_id"], name: "index_budget_involvements_on_budget_id"
+  end
+
   create_table "budget_phase_translations", id: :serial, force: :cascade do |t|
     t.integer "budget_phase_id", null: false
     t.string "locale", null: false
@@ -312,6 +332,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.string "name"
     t.string "main_link_text"
     t.string "main_link_url"
+    t.string "secondary_link_text"
+    t.string "secondary_link_url"
     t.index ["budget_phase_id"], name: "index_budget_phase_translations_on_budget_phase_id"
     t.index ["locale"], name: "index_budget_phase_translations_on_locale"
   end
@@ -345,6 +367,11 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.string "name"
     t.string "main_link_text"
     t.string "main_link_url"
+    t.string "involvement_next_title"
+    t.text "involvement_next_text"
+    t.string "involvement_next_link_text"
+    t.string "involvement_next_link_url"
+    t.string "involvement_next_label"
     t.index ["budget_id"], name: "index_budget_translations_on_budget_id"
     t.index ["locale"], name: "index_budget_translations_on_locale"
   end
@@ -389,10 +416,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.text "description_informing"
     t.string "voting_style", default: "knapsack"
     t.boolean "published"
+    t.boolean "hide_money", default: false
     t.decimal "map_latitude"
     t.decimal "map_longitude"
     t.integer "map_zoom"
-    t.boolean "hide_money", default: false
   end
 
   create_table "ckeditor_assets", id: :serial, force: :cascade do |t|
@@ -1491,6 +1518,67 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.index ["name"], name: "index_site_customization_images_on_name", unique: true
   end
 
+  create_table "site_customization_page_example_translations", force: :cascade do |t|
+    t.integer "site_customization_page_example_id", null: false
+    t.string "locale", null: false
+    t.string "title"
+    t.string "votes"
+    t.string "price"
+    t.string "remainder"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_customization_page_example_id", "locale"], name: "index_page_example_translations_on_example_and_locale", unique: true
+  end
+
+  create_table "site_customization_page_examples", force: :cascade do |t|
+    t.integer "site_customization_page_id", null: false
+    t.integer "position", default: 0, null: false
+    t.string "number"
+    t.boolean "funded", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_customization_page_id"], name: "idx_on_site_customization_page_id_985f573ad4"
+  end
+
+  create_table "site_customization_page_question_translations", force: :cascade do |t|
+    t.integer "site_customization_page_question_id", null: false
+    t.string "locale", null: false
+    t.string "question"
+    t.text "answer"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_customization_page_question_id", "locale"], name: "index_page_question_translations_on_question_and_locale", unique: true
+  end
+
+  create_table "site_customization_page_questions", force: :cascade do |t|
+    t.integer "site_customization_page_id", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_customization_page_id"], name: "idx_on_site_customization_page_id_6ac09796d2"
+  end
+
+  create_table "site_customization_page_step_translations", force: :cascade do |t|
+    t.integer "site_customization_page_step_id", null: false
+    t.string "locale", null: false
+    t.string "title"
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_alt"
+    t.index ["site_customization_page_step_id", "locale"], name: "index_page_step_translations_on_step_and_locale", unique: true
+  end
+
+  create_table "site_customization_page_steps", force: :cascade do |t|
+    t.integer "site_customization_page_id", null: false
+    t.integer "position", default: 0, null: false
+    t.boolean "highlighted", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_width"
+    t.index ["site_customization_page_id"], name: "idx_on_site_customization_page_id_276aaa99b0"
+  end
+
   create_table "site_customization_page_translations", id: :serial, force: :cascade do |t|
     t.integer "site_customization_page_id", null: false
     t.string "locale", null: false
@@ -1499,6 +1587,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.string "title"
     t.string "subtitle"
     t.text "content"
+    t.string "steps_heading"
+    t.string "tally_heading"
+    t.text "tally_body"
+    t.text "tally_hint"
     t.index ["locale"], name: "index_site_customization_page_translations_on_locale"
     t.index ["site_customization_page_id"], name: "index_7fa0f9505738cb31a31f11fb2f4c4531fed7178b"
   end
@@ -1630,11 +1722,11 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.boolean "public_interests", default: false
     t.boolean "recommended_debates"
     t.boolean "recommended_proposals"
-    t.string "fullname"
     t.string "subscriptions_token"
     t.integer "failed_attempts", default: 0, null: false
     t.datetime "locked_at", precision: nil
     t.string "unlock_token"
+    t.string "fullname"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["date_of_birth"], name: "index_users_on_date_of_birth"
     t.index ["email"], name: "index_users_on_email", unique: true
@@ -1764,8 +1856,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
     t.index ["cardable_id"], name: "index_widget_cards_on_cardable_id"
   end
 
-  create_table "widget_feeds", id: false, force: :cascade do |t|
-    t.serial "id", null: false
+  create_table "widget_feeds", id: :serial, force: :cascade do |t|
     t.string "kind"
     t.integer "limit", default: 3
     t.datetime "created_at", precision: nil, null: false
@@ -1779,6 +1870,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
   add_foreign_key "budget_administrators", "budgets"
   add_foreign_key "budget_headings", "geozones"
   add_foreign_key "budget_investments", "communities"
+  add_foreign_key "budget_involvement_translations", "budget_involvements"
+  add_foreign_key "budget_involvements", "budgets"
   add_foreign_key "budget_valuators", "budgets"
   add_foreign_key "budget_valuators", "valuators"
   add_foreign_key "dashboard_administrator_tasks", "users"
@@ -1823,6 +1916,12 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_09_085528) do
   add_foreign_key "related_content_scores", "related_contents"
   add_foreign_key "related_content_scores", "users"
   add_foreign_key "sdg_managers", "users"
+  add_foreign_key "site_customization_page_example_translations", "site_customization_page_examples"
+  add_foreign_key "site_customization_page_examples", "site_customization_pages"
+  add_foreign_key "site_customization_page_question_translations", "site_customization_page_questions"
+  add_foreign_key "site_customization_page_questions", "site_customization_pages"
+  add_foreign_key "site_customization_page_step_translations", "site_customization_page_steps"
+  add_foreign_key "site_customization_page_steps", "site_customization_pages"
   add_foreign_key "users", "geozones"
   add_foreign_key "valuators", "users"
 end

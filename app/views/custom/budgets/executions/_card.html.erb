@@ -1,0 +1,58 @@
+<% current_index = statuses.index { |status| status.id == investment.milestone_status_id } %>
+<% last_index = statuses.size - 1 %>
+<% news = investment.milestones
+                    .select { |milestone| milestone.publication_date.present? && milestone.publication_date <= Time.current.end_of_day }
+                    .max_by { |milestone| [milestone.publication_date, milestone.created_at] } %>
+<% photo = investment.milestones
+                     .select { |milestone| milestone.image.present? }
+                     .max_by { |milestone| [milestone.publication_date || Time.zone.at(0), milestone.created_at] }
+                     &.image || investment.image %>
+<% current_status = statuses[current_index] unless current_index.nil? %>
+
+<article class="budget-follow-card" id="<%= dom_id(investment) %>">
+  <div class="budget-follow-photo">
+    <% if photo.present? %>
+      <%= image_tag photo.variant(:large), alt: "" %>
+    <% end %>
+  </div>
+  <div class="budget-follow-body">
+    <h2><%= investment.title %></h2>
+
+    <% if statuses.any? %>
+      <div class="budget-follow-steps" style="grid-template-columns: repeat(<%= statuses.size %>, minmax(0, 1fr))" aria-label="<%= t("budgets.executions.status_label", status: current_status&.name) %>">
+        <% statuses.each_with_index do |status, index| %>
+          <% step_class = if current_index && (index < current_index || current_index == last_index)
+                             "is-done"
+                           elsif current_index == index
+                             "is-now"
+                           end %>
+          <span class="<%= step_class %>"><%= status.name %></span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if news && (news.description.present? || news.publication_date.present?) %>
+      <p class="budget-follow-news">
+        <b><%= t("budgets.executions.latest_news") %></b>
+        <% if news.publication_date.present? %>
+          <% news_date = news.publication_date.to_date %>
+          <%= "#{news_date.day}. #{t("budgets.show.phase_months")[news_date.month - 1]} #{news_date.year}" %>
+        <% end %>
+        <%= truncate(strip_tags(news.description.to_s), length: 160) %>
+      </p>
+    <% end %>
+
+    <div class="budget-follow-row">
+      <% if budget.show_money? && investment.price.present? %>
+        <span class="budget-follow-price"><%= investment.formatted_price %></span>
+      <% else %>
+        <span></span>
+      <% end %>
+      <%= link_to polymorphic_path(investment, anchor: "tab-milestones"),
+                  class: "budget-follow-more",
+                  aria: { label: t("budgets.executions.see_project_label", title: investment.title) } do %>
+        <%= t("budgets.executions.see_project") %>
+      <% end %>
+    </div>
+  </div>
+</article>

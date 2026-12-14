@@ -1,0 +1,42 @@
+<% status = if investment.winner?
+             "winners"
+           elsif investment.unfeasible? && investment.valuation_finished?
+             "unfeasible"
+           elsif investment.feasible? && investment.selected?
+             "selected"
+           elsif @budget.publishing_prices_or_later? && !investment.unfeasible? && !investment.selected?
+             "unselected"
+           end %>
+<% show_price = @budget.show_money? && investment.price.present? %>
+<% summary = strip_tags(investment.description.to_s).squish.truncate(140) %>
+
+<article id="<%= dom_id(investment) %>" class="budget-proposal-card">
+  <div class="budget-proposal-photo">
+    <% if feature?(:allow_images) && investment.image.present? %>
+      <%= image_tag investment.image.variant(:large), alt: investment.image.title.presence || investment.title %>
+    <% end %>
+  </div>
+
+  <div class="budget-proposal-body">
+    <% if status.present? %>
+      <span class="budget-proposal-status is-<%= status %>">
+        <%= t("budgets.investments.index.filters.#{status}") %>
+      </span>
+    <% end %>
+
+    <h3><%= link_to investment.title, budget_investment_path(@budget, investment) %></h3>
+
+    <% if summary.present? %>
+      <p><%= summary %></p>
+    <% end %>
+
+    <div class="budget-proposal-row">
+      <% if show_price %>
+        <span class="budget-proposal-price"><%= investment.formatted_price %></span>
+      <% end %>
+      <%= link_to t("budgets.investments.index.read_more"),
+                  budget_investment_path(@budget, investment),
+                  class: "budget-proposal-more" %>
+    </div>
+  </div>
+</article>

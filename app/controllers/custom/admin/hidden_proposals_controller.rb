@@ -1,9 +1,4 @@
-require_dependency Rails.root.join(
-  "app",
-  "controllers",
-  "admin",
-  "hidden_proposals_controller"
-).to_s
+load Rails.root.join("app", "controllers", "admin", "hidden_proposals_controller.rb")
 
 class Admin::HiddenProposalsController < Admin::BaseController
   def index

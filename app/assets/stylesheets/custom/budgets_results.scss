@@ -1,0 +1,255 @@
+main.budget-results {
+  .budget-results-page {
+    padding: 28px 30px 34px;
+  }
+
+  .budget-results-head {
+    align-items: flex-end;
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    h1 {
+      color: #265448;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.15;
+      margin: 8px 0 6px;
+    }
+  }
+
+  .budget-results-crumb {
+    color: #437c6e;
+    font-size: 14px;
+    margin: 0 0 6px;
+
+    a {
+      color: inherit;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    span {
+      margin: 0 4px;
+    }
+  }
+
+  .budget-results-drawing {
+    flex: none;
+    height: auto;
+    width: 230px;
+  }
+
+  .budget-results-tabs {
+    border-bottom: 2px solid rgba(35, 48, 42, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 22px 0;
+
+    a {
+      border-bottom: 3px solid transparent;
+      color: #437c6e;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: -2px;
+      padding: 10px 16px;
+      text-decoration: none;
+
+      &.is-active {
+        border-bottom-color: #fe9b02;
+        color: #265448;
+      }
+    }
+  }
+
+  .budget-results-headings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+
+    a {
+      border: 1px solid rgba(35, 48, 42, 0.18);
+      border-radius: 999px;
+      color: #265448;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      text-decoration: none;
+
+      &.is-active {
+        background: #437c6e;
+        border-color: #437c6e;
+        color: #fff;
+      }
+    }
+  }
+
+  .budget-results-tablewrap {
+    border-radius: 20px;
+    overflow: auto;
+  }
+
+  .budget-results-table {
+    background: #fff;
+    border: none;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: none;
+    font-size: 14.5px;
+    width: 100%;
+
+    th,
+    td {
+      border: none;
+    }
+
+    tbody tr,
+    tbody tr:nth-child(odd),
+    tbody tr:nth-child(even),
+    tbody tr:nth-of-type(odd),
+    tbody tr:nth-of-type(even) {
+      background: #fff;
+    }
+
+    th {
+      background: #e6f0ed;
+      color: #265448;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 11px 14px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    td {
+      background: #fff;
+      border-top: 1px solid rgba(35, 48, 42, 0.08);
+      color: #265448;
+      padding: 10px 14px;
+      vertical-align: middle;
+    }
+
+    .is-num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tr.is-out td {
+      background: #fbf1f0;
+      color: #437c6e;
+    }
+
+    a {
+      color: inherit;
+      font-weight: 400;
+      text-decoration: none;
+    }
+  }
+
+  .budget-results-mark {
+    border-radius: 50%;
+    display: inline-grid;
+    font-size: 12px;
+    font-weight: 700;
+    height: 22px;
+    margin-right: 8px;
+    place-items: center;
+    vertical-align: middle;
+    width: 22px;
+
+    &.is-ok {
+      background: #437c6e;
+      color: #fff;
+    }
+
+    &.is-x {
+      background: #f4dedd;
+      color: #7e3e3c;
+    }
+  }
+
+  .budget-results-skip {
+    color: #7e3e3c;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: 8px;
+  }
+
+  .budget-results-votes {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    min-width: 160px;
+  }
+
+  .budget-results-bar {
+    background: rgba(47, 93, 70, 0.14);
+    border-radius: 999px;
+    flex: 1;
+    height: 10px;
+    overflow: hidden;
+
+    span {
+      background: #66a298;
+      border-radius: 999px;
+      display: block;
+      height: 100%;
+    }
+  }
+
+  .budget-results-votes b {
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .budget-results-hint {
+    color: #437c6e;
+    font-size: 12.5px;
+    margin: 10px 0 0;
+  }
+
+  .budget-results-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 0;
+  }
+
+  .budget-results-link {
+    background: transparent;
+    border: 1px solid #437c6e;
+    border-radius: 999px;
+    color: #437c6e;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    text-decoration: none;
+
+    &:hover {
+      background: #437c6e;
+      color: #fff;
+    }
+  }
+
+  @media (max-width: 880px) {
+    .budget-results-head {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .budget-results-drawing {
+      width: 170px;
+    }
+  }
+}

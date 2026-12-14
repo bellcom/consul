@@ -1,32 +1,55 @@
-<% provide :title, t("budgets.index.title") %>
+<% provide :title, t("budgets.index.overview_title") %>
 <% provide :main_class, "budgets-index budgets-list-index" %>
-
-<%= render Shared::BannerComponent.new("budgets") %>
 
 <% content_for :canonical do %>
   <%= render "shared/canonical", href: budgets_url %>
 <% end %>
 
-<header>
-  <h1><%= t("budgets.index.title") %></h1>
-</header>
+<section class="budgets-overview">
+  <div class="budgets-overview-intro">
+    <div>
+      <span class="budgets-overview-eyebrow"><%= t("budgets.index.overview_eyebrow") %></span>
+      <h1><%= t("budgets.index.overview_title") %></h1>
+      <p><%= t("budgets.index.overview_introduction") %></p>
+    </div>
 
-<% if @budgets.any? %>
-  <div class="budgets-list">
-    <% @budgets.each do |budget| %>
-      <%= render Budgets::BudgetTeaserComponent.new(budget) %>
+    <% if SiteCustomization::Image.image_for("budgets_overview.png") %>
+      <%= image_tag image_path_for("budgets_overview.png"),
+                    class: "budgets-overview-drawing",
+                    alt: "" %>
     <% end %>
   </div>
 
-  <%= paginate @budgets %>
-<% else %>
-  <div class="row">
-    <div class="small-12 column">
-      <div class="callout primary">
-        <%= t("budgets.index.empty_budgets") %>
-      </div>
-    </div>
-  </div>
-<% end %>
+  <nav class="budgets-overview-filters" aria-label="<%= t("budgets.index.filters") %>">
+    <% %w[all open finished].each do |filter| %>
+      <%= link_to t("budgets.index.filter_#{filter}"),
+                  budgets_path(filter: (filter unless filter == "all")),
+                  class: ("is-active" if @budget_filter == filter),
+                  aria: { current: ("page" if @budget_filter == filter) } %>
+    <% end %>
+  </nav>
 
-<%= render Budgets::FooterComponent.new %>
+  <% if feature?(:map) && @map_center[:latitude].present? && @map_center[:longitude].present? %>
+    <div id="budgets-overview-map"
+         class="budgets-overview-map map"
+         data-map
+         data-map-center-latitude="<%= @map_center[:latitude] %>"
+         data-map-center-longitude="<%= @map_center[:longitude] %>"
+         data-map-zoom="<%= @map_center[:zoom] %>"
+         data-map-tiles-provider="<%= Rails.application.secrets.map_tiles_provider %>"
+         data-map-tiles-provider-attribution="<%= Rails.application.secrets.map_tiles_provider_attribution %>"
+         data-marker-editable="false"
+         data-marker-investments-coordinates="<%= @budget_pins.to_json %>">
+    </div>
+  <% end %>
+
+  <% if @budgets.any? %>
+    <div class="budgets-overview-grid">
+      <% @budgets.each do |budget| %>
+        <%= render "budget_card", budget: budget %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="budgets-overview-empty"><%= t("budgets.index.empty_budgets") %></p>
+  <% end %>
+</section>

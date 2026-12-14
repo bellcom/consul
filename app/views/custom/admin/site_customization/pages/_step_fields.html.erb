@@ -1,0 +1,62 @@
+<div class="nested-fields">
+  <div class="row expanded">
+    <div class="small-12 medium-3 column">
+      <%= f.number_field :position, label: t("admin.site_customization.pages.faq.position") %>
+    </div>
+    <% unless f.object.page&.vote_guide? %>
+      <div class="small-12 medium-5 column">
+        <%= f.check_box :highlighted, label: t("admin.site_customization.pages.faq.highlighted") %>
+      </div>
+    <% end %>
+    <% if f.object.page&.vote_guide? %>
+      <div class="small-12 medium-5 column">
+        <%= f.select :image_width,
+                     [
+                       [t("admin.site_customization.pages.vote.widths.wide"), "wide"],
+                       [t("admin.site_customization.pages.vote.widths.strip"), "strip"],
+                       [t("admin.site_customization.pages.vote.widths.narrow"), "narrow"]
+                     ],
+                     { label: t("admin.site_customization.pages.vote.image_width") } %>
+        <%= f.file_field :screenshot, label: t("admin.site_customization.pages.vote.screenshot") %>
+      </div>
+    <% end %>
+    <div class="small-12 medium-4 column end">
+      <%= link_to_remove_association t("admin.site_customization.pages.faq.step_remove"), f, class: "delete" %>
+    </div>
+  </div>
+
+  <% Setting.enabled_locales.each do |locale| %>
+    <% translation = f.object.translations.detect { |item| item.locale.to_s == locale.to_s } %>
+    <% translation ||= f.object.translations.build(locale: locale).tap(&:mark_for_destruction) %>
+    <div class="translatable-fields js-globalize-attribute <%= highlight_translation_html_class %>"
+         style="<%= display_translation_style(f.object, locale) %>"
+         data-locale="<%= locale %>">
+      <%= f.fields_for :translations, translation do |translations_form| %>
+        <%= translations_form.hidden_field :id if translation.persisted? %>
+        <%= translations_form.hidden_field :locale, value: locale %>
+        <%= translations_form.hidden_field :_destroy,
+                                            value: !enabled_locale?(f.object, locale),
+                                            data: { locale: locale } %>
+
+        <div class="row expanded">
+          <div class="small-12 column">
+            <%= translations_form.text_field :title, label: t("admin.site_customization.pages.faq.step_title") %>
+          </div>
+        </div>
+        <div class="row expanded">
+          <div class="small-12 column end">
+            <%= translations_form.text_area :body,
+                                             rows: 3,
+                                             label: t("admin.site_customization.pages.faq.step_body") %>
+            <% if f.object.page&.vote_guide? %>
+              <%= translations_form.text_field :image_alt,
+                                                label: t("admin.site_customization.pages.vote.image_alt") %>
+            <% end %>
+          </div>
+        </div>
+        <% nil %>
+      <% end %>
+    </div>
+  <% end %>
+  <hr>
+</div>

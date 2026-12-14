@@ -1,11 +1,6 @@
 # frozen_string_literal: true
 
-require_dependency Rails.root.join(
-  "app",
-  "components",
-  "budgets",
-  "map_component"
-).to_s
+load Rails.root.join("app", "components", "budgets", "map_component.rb")
 
 class Budgets::MapComponent < ApplicationComponent
   private

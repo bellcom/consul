@@ -1,9 +1,4 @@
-require_dependency Rails.root.join(
-  "app",
-  "components",
-  "admin",
-  "hidden_table_actions_component"
-).to_s
+load Rails.root.join("app", "components", "admin", "hidden_table_actions_component.rb")
 
 class Admin::CustomHiddenTableActionsComponent < Admin::HiddenTableActionsComponent
   private

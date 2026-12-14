@@ -78,6 +78,74 @@
   <% end %>
 
   <fieldset>
+    <legend><%= t("admin.budgets.edit.involvement_title") %></legend>
+    <p class="help-text"><%= t("admin.budgets.edit.involvement_help") %></p>
+
+    <div id="budget-involvements">
+      <%= f.fields_for :involvements do |involvement_form| %>
+        <%= helpers.render partial: "admin/budgets/involvement_fields", locals: { f: involvement_form } %>
+      <% end %>
+    </div>
+
+    <div class="js-add-fields-container">
+      <div class="small-12 medium-6 column end">
+        <%= link_to_add_association t("admin.budgets.edit.involvement_add"),
+                                    f,
+                                    :involvements,
+                                    partial: "admin/budgets/involvement_fields",
+                                    class: "button hollow",
+                                    data: {
+                                      association_insertion_node: "#budget-involvements",
+                                      association_insertion_method: "append"
+                                    } %>
+      </div>
+    </div>
+
+    <div class="row expanded">
+      <div class="small-12 column">
+        <p class="form-label"><%= t("admin.budgets.edit.involvement_next_title") %></p>
+        <p class="help-text"><%= t("admin.budgets.edit.involvement_next_help") %></p>
+      </div>
+    </div>
+
+    <%= f.translatable_fields do |translations_form| %>
+      <div class="row expanded">
+        <div class="small-12 medium-9 large-6 column end">
+          <%= translations_form.text_field :involvement_next_label,
+                                            label: t("admin.budgets.edit.involvement_next_label"),
+                                            hint: t("admin.budgets.edit.involvement_next_label_hint") %>
+        </div>
+      </div>
+      <div class="row expanded">
+        <div class="small-12 medium-9 large-6 column end">
+          <%= translations_form.text_field :involvement_next_title,
+                                            label: t("admin.budgets.edit.involvement_next_heading") %>
+        </div>
+      </div>
+      <div class="row expanded">
+        <div class="small-12 medium-9 large-6 column end">
+          <%= translations_form.text_area :involvement_next_text,
+                                           rows: 4,
+                                           label: t("admin.budgets.edit.involvement_next_text") %>
+        </div>
+      </div>
+      <div class="row expanded">
+        <div class="small-12 medium-9 large-6 column end">
+          <%= translations_form.text_field :involvement_next_link_text,
+                                            label: t("admin.budgets.edit.involvement_next_link_text") %>
+        </div>
+      </div>
+      <div class="row expanded">
+        <div class="small-12 medium-9 large-6 column end">
+          <%= translations_form.text_field :involvement_next_link_url,
+                                            label: t("admin.budgets.edit.involvement_next_link_url"),
+                                            hint: t("admin.shared.example_url") %>
+        </div>
+      </div>
+    <% end %>
+  </fieldset>
+
+  <fieldset>
     <legend><%= t("admin.budgets.edit.info.staff_settings") %></legend>
 
     <% %w[administrators valuators].each do |staff| %>

@@ -1,0 +1,150 @@
+<% provide :title, t("budgets.results.title", name: @budget.name) %>
+<% provide :main_class, "budget-results" %>
+<% content_for :meta_description do %><%= @budget.description_for_phase("finished") %><% end %>
+<% provide :social_media_meta_tags do %>
+  <%= render "shared/social_media_meta_tags",
+             social_url: budget_results_url(@budget),
+             social_title: @budget.name,
+             social_description: @budget.description_for_phase("finished") %>
+<% end %>
+<% content_for :canonical do %>
+  <%= render "shared/canonical", href: budget_results_url(@budget, heading_id: @heading.to_param) %>
+<% end %>
+
+<% drawing = SiteCustomization::Image.image_for("budget_results.png") %>
+<% show_money = @budget.show_money? %>
+<% max_votes = @investments.maximum(:ballot_lines_count).to_i %>
+<% amount_left = @heading.price.to_i %>
+
+<section class="budget-results-page">
+  <div class="budget-results-head">
+    <div>
+      <p class="budget-results-crumb">
+        <%= link_to @budget.name, budget_path(@budget) %>
+        <span aria-hidden="true">/</span>
+        <%= t("budgets.results.breadcrumb") %>
+      </p>
+      <h1><%= t("budgets.results.title", name: @budget.name) %></h1>
+    </div>
+
+    <% if drawing %>
+      <%= image_tag image_path_for("budget_results.png"), class: "budget-results-drawing", alt: "" %>
+    <% end %>
+  </div>
+
+  <nav class="budget-results-tabs">
+    <%= link_to t("budgets.results.breadcrumb"),
+                budget_results_path(@budget, heading_id: @heading.to_param),
+                class: "is-active",
+                aria: { current: "page" } %>
+    <% if can?(:read_executions, @budget) %>
+      <%= link_to t("budgets.executions.link"), budget_executions_path(@budget) %>
+    <% end %>
+  </nav>
+
+  <% if @headings.many? %>
+    <nav class="budget-results-headings" aria-label="<%= t("budgets.results.heading_selection_title") %>">
+      <% @headings.each do |heading| %>
+        <%= link_to heading.name,
+                    budget_results_path(@budget, heading_id: heading.to_param),
+                    class: ("is-active" if heading == @heading),
+                    aria: { current: ("page" if heading == @heading) } %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <div class="budget-results-tablewrap">
+    <table class="budget-results-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("budgets.results.proposal") %></th>
+          <th scope="col"><%= t("budgets.results.votes") %></th>
+          <% if show_money %>
+            <th scope="col" class="is-num"><%= t("budgets.results.price") %></th>
+            <th scope="col" class="is-num"><%= t("budgets.results.remaining") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @investments.compatible.each do |investment| %>
+          <% winner = investment.winner? %>
+          <% vote_share = max_votes.positive? ? (investment.ballot_lines_count.to_f / max_votes * 100) : 0 %>
+          <tr id="<%= dom_id(investment) %>" class="<%= "is-out" unless winner %>">
+            <td>
+              <% if winner %>
+                <span class="budget-results-mark is-ok" aria-hidden="true">✓</span>
+                <span class="show-for-sr"><%= t("budgets.results.accepted") %></span>
+              <% else %>
+                <span class="budget-results-mark is-x" aria-hidden="true">–</span>
+                <span class="show-for-sr"><%= t("budgets.results.discarded") %></span>
+              <% end %>
+              <%= link_to investment.title, budget_investment_path(@budget, investment) %>
+              <% unless winner %>
+                <span class="budget-results-skip"><%= t("budgets.results.too_expensive") %></span>
+              <% end %>
+            </td>
+            <td>
+              <span class="budget-results-votes">
+                <span class="budget-results-bar" aria-hidden="true">
+                  <span style="width: <%= vote_share.round %>%"></span>
+                </span>
+                <b><%= investment.ballot_lines_count %></b>
+              </span>
+            </td>
+            <% if show_money %>
+              <td class="is-num"><%= @budget.formatted_amount(investment.price) %></td>
+              <td class="is-num">
+                <% if winner %>
+                  <% amount_left -= investment.price.to_i %>
+                  <%= @budget.formatted_amount(amount_left) %>
+                <% else %>
+                  –
+                <% end %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+
+        <% @investments.incompatible.each do |investment| %>
+          <% vote_share = max_votes.positive? ? (investment.ballot_lines_count.to_f / max_votes * 100) : 0 %>
+          <tr id="<%= dom_id(investment) %>" class="is-out">
+            <td>
+              <span class="budget-results-mark is-x" aria-hidden="true">–</span>
+              <span class="show-for-sr"><%= t("budgets.results.incompatibles") %></span>
+              <%= link_to investment.title, budget_investment_path(@budget, investment) %>
+              <span class="budget-results-skip"><%= t("budgets.results.incompatibles") %></span>
+            </td>
+            <td>
+              <span class="budget-results-votes">
+                <span class="budget-results-bar" aria-hidden="true">
+                  <span style="width: <%= vote_share.round %>%"></span>
+                </span>
+                <b><%= investment.ballot_lines_count %></b>
+              </span>
+            </td>
+            <% if show_money %>
+              <td class="is-num"><%= @budget.formatted_amount(investment.price) %></td>
+              <td class="is-num">–</td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if show_money %>
+    <p class="budget-results-hint"><%= t("budgets.results.explanation") %></p>
+  <% end %>
+
+  <p class="budget-results-links">
+    <%= link_to t("budgets.results.link_all"),
+                budget_investments_path(@budget, heading_id: @heading.to_param),
+                class: "budget-results-link" %>
+    <%= link_to t("budgets.results.link_unfeasible"),
+                budget_investments_path(@budget, heading_id: @heading.to_param, filter: "unfeasible"),
+                class: "budget-results-link" %>
+    <%= link_to t("budgets.results.link_unselected"),
+                budget_investments_path(@budget, heading_id: @heading.to_param, filter: "unselected"),
+                class: "budget-results-link" %>
+  </p>
+</section>

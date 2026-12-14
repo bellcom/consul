@@ -1,0 +1,74 @@
+<% cart_investments = if heading.present?
+                        ballot.investments.by_heading(heading.id).sort_by_ballot_lines
+                      else
+                        []
+                      end %>
+<% finish_on = budget.balloting? ? budget.current_phase.ends_at&.to_date&.-(1.day) : nil %>
+<% finish_label = if finish_on
+                    "#{finish_on.day}. #{t("budgets.show.phase_months")[finish_on.month - 1]} #{finish_on.year}"
+                  end %>
+
+<h2><%= t("budgets.investments.index.vote_cart") %></h2>
+
+<% if heading.present? && budget.show_money? %>
+  <% limit = ballot.amount_limit(heading).to_f %>
+  <% spent = ballot.amount_spent(heading).to_f %>
+  <% used_percent = limit.positive? ? [(spent / limit) * 100, 100].min : 0 %>
+  <div class="budget-vote-meter">
+    <p class="budget-vote-remaining">
+      <%= t("budgets.investments.index.vote_remaining", amount: ballot.formatted_amount_available(heading)) %>
+    </p>
+    <div class="budget-vote-bar" role="progressbar"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="<%= used_percent.round %>">
+      <span style="width: <%= used_percent %>%"></span>
+    </div>
+    <p class="budget-vote-nums">
+      <span><%= t("budgets.investments.index.vote_spent", amount: ballot.formatted_amount_spent(heading)) %></span>
+      <span><%= ballot.formatted_amount_limit(heading) %></span>
+    </p>
+  </div>
+<% elsif heading.present? %>
+  <p class="budget-vote-hint"><%= sanitize(ballot.amount_available_info(heading)) %></p>
+<% else %>
+  <p class="budget-vote-hint">
+    <%= link_to t("budgets.investments.index.vote_choose_heading"), budget_groups_path(budget) %>
+  </p>
+<% end %>
+
+<% if heading.present? %>
+  <ul class="budget-vote-items">
+    <% if cart_investments.any? %>
+      <% cart_investments.each do |investment| %>
+        <li>
+          <span>
+            <%= investment.title %>
+            <% if budget.show_money? && investment.price.present? %>
+              <br>
+              <small><%= investment.formatted_price %></small>
+            <% end %>
+          </span>
+          <%= button_to t("budgets.investments.index.vote_remove"),
+                        budget_ballot_line_path(budget, id: investment.id),
+                        method: :delete,
+                        remote: true,
+                        class: "budget-vote-remove",
+                        form_class: "budget-vote-form",
+                        params: { investments_ids: investment_ids },
+                        aria: { label: t("budgets.investments.index.vote_remove_label", title: investment.title) } %>
+        </li>
+      <% end %>
+    <% else %>
+      <li class="is-empty"><%= t("budgets.investments.index.vote_empty") %></li>
+    <% end %>
+  </ul>
+
+  <p class="budget-vote-hint">
+    <% if finish_label %>
+      <%= t("budgets.investments.index.vote_saved", date: finish_label) %>
+    <% else %>
+      <%= t("budgets.investments.index.vote_saved_open") %>
+    <% end %>
+  </p>
+<% end %>
