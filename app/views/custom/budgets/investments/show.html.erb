@@ -1,0 +1,248 @@
+<% provide :title, @investment.title %>
+<% provide :main_class, "investment-show" %>
+<% content_for :canonical do %>
+  <%= render "shared/canonical", href: budget_investment_url(@budget, @investment) %>
+<% end %>
+<% provide :social_media_meta_tags do %>
+  <%= render "shared/social_media_meta_tags",
+             social_url: budget_investment_url(@budget, @investment),
+             social_title: @investment.title,
+             social_description: @investment.description,
+             twitter_image_url: (@investment.image.present? ? polymorphic_path(@investment.image.variant(:thumb)) : nil),
+             og_image_url: (@investment.image.present? ? polymorphic_path(@investment.image.variant(:thumb)) : nil) %>
+<% end %>
+
+<% investment = @investment %>
+<% created_on = investment.created_at.to_date %>
+<% photo = investment.image if investment.image.present? %>
+<% drawing = SiteCustomization::Image.image_for("budget_executions.png") %>
+
+<section class="investment-page" id="<%= dom_id(investment) %>">
+  <p class="investment-back">
+    <%= link_to budget_investments_path(investment.budget, heading_id: investment.heading) do %>
+      <%= t("budgets.investments.show.back") %>
+    <% end %>
+  </p>
+
+  <div class="investment-layout">
+    <article>
+      <% if investment.heading&.name.present? %>
+        <p class="investment-eyebrow"><%= investment.heading.name %></p>
+      <% end %>
+      <h1><%= investment.title %></h1>
+
+      <p class="investment-meta">
+        <span><b><%= "#{created_on.day}. #{t("budgets.show.phase_months")[created_on.month - 1]} #{created_on.year}" %></b></span>
+        <span>
+          <%= link_to "#comments" do %>
+            <b><%= investment.comments_count %></b>
+            <%= t("budgets.investments.show.comments_label") %>
+          <% end %>
+        </span>
+        <span><%= t("budgets.investments.show.number") %> <b><%= investment.id %></b></span>
+      </p>
+
+      <% if photo %>
+        <figure class="investment-photo">
+          <%= image_tag photo.variant(:large), alt: photo.title.presence || investment.title %>
+          <% if photo.title.present? %>
+            <figcaption><%= photo.title %></figcaption>
+          <% end %>
+        </figure>
+      <% end %>
+
+      <div class="investment-text">
+        <%= auto_link_already_sanitized_html wysiwyg(investment.description) %>
+      </div>
+
+      <% if investment.unfeasible? && investment.valuation_finished? %>
+        <p class="investment-status"><%= sanitize(t("budgets.investments.show.project_unfeasible")) %></p>
+      <% elsif investment.winner? && @budget.finished? %>
+        <p class="investment-status"><%= t("budgets.investments.show.project_winner") %></p>
+      <% elsif investment.selected? %>
+        <p class="investment-status"><%= sanitize(t("budgets.investments.show.project_selected")) %></p>
+      <% elsif @budget.balloting_or_later? %>
+        <p class="investment-status"><%= sanitize(t("budgets.investments.show.project_not_selected")) %></p>
+      <% end %>
+
+      <% if investment.location.present? %>
+        <p class="investment-extra"><%= sanitize(t("budgets.investments.show.location", location: investment.location)) %></p>
+      <% end %>
+
+      <% if investment.organization_name.present? %>
+        <p class="investment-extra"><%= sanitize(t("budgets.investments.show.organization_name", name: investment.organization_name)) %></p>
+      <% end %>
+
+      <% if feature?(:allow_attached_documents) %>
+        <%= render Documents::DocumentsComponent.new(investment.documents) %>
+      <% end %>
+
+      <%= render "shared/tags", taggable: investment %>
+
+      <% if investment.external_url.present? %>
+        <p class="investment-extra"><%= sanitize_and_auto_link investment.external_url %></p>
+      <% end %>
+
+      <% if investment.should_show_unfeasibility_explanation? %>
+        <h2><%= t("budgets.investments.show.unfeasibility_explanation") %></h2>
+        <p><%= investment.unfeasibility_explanation %></p>
+      <% end %>
+
+      <% if investment.should_show_price_explanation? %>
+        <h2 id="price_explanation"><%= t("budgets.investments.show.price_explanation") %></h2>
+        <p><%= investment.price_explanation %></p>
+      <% end %>
+
+      <% if investment.relationed_contents.any? %>
+        <%= render "relationable/related_content", relationable: investment %>
+      <% end %>
+
+      <% if can?(:flag, investment) %>
+        <%= render Shared::FlagActionsComponent.new(investment) %>
+      <% end %>
+
+      <%= render Shared::ModerationActionsComponent.new(investment) %>
+    </article>
+
+    <aside class="investment-facts" aria-label="<%= t("budgets.investments.show.price") %>">
+      <% if investment.should_show_price? %>
+        <div class="investment-price">
+          <small><%= t("budgets.investments.show.price") %></small>
+          <strong><%= investment.formatted_price %></strong>
+        </div>
+      <% end %>
+
+      <div class="investment-share">
+        <%= render "shared/social_share",
+                   title: investment.title,
+                   image_url: image_absolute_url(investment.image, :thumb),
+                   url: budget_investment_url(investment.budget, investment),
+                   description: t("budgets.investments.share.message",
+                                  title: investment.title,
+                                  handle: setting["org_name"]),
+                   mobile: t("budgets.investments.share.message",
+                             title: investment.title,
+                             handle: setting["twitter_handle"]) %>
+      </div>
+
+      <% if investment.should_show_votes? || investment.should_show_vote_count? %>
+        <div class="investment-facts-support" id="<%= dom_id(investment) %>_votes">
+          <%= render Budgets::Investments::VotesComponent.new(investment) %>
+        </div>
+      <% elsif investment.should_show_ballots? %>
+        <div class="investment-facts-support" id="<%= dom_id(investment) %>_ballot">
+          <%= render "budgets/investments/ballot",
+                     investment: investment,
+                     investment_ids: @investment_ids,
+                     ballot: @ballot %>
+        </div>
+      <% end %>
+
+      <% if can?(:edit, investment) %>
+        <%= link_to t("shared.edit"),
+                    edit_budget_investment_path(investment.budget, investment),
+                    class: "investment-edit" %>
+      <% end %>
+
+      <% if current_user %>
+        <%= render "follows/follow_button", follow: find_or_build_follow(current_user, investment) %>
+        <%= render "communities/access_button", community: investment.community %>
+      <% end %>
+    </aside>
+  </div>
+
+  <section class="investment-section" id="comments">
+    <h2>
+      <%= t("budgets.investments.show.comments_tab") %>
+      <span class="js-comments-count">(<%= investment.comments_count %>)</span>
+    </h2>
+    <%= render MachineLearning::CommentsSummaryComponent.new(investment) %>
+
+    <% unless current_user %>
+      <div class="investment-login">
+        <p><%= t("budgets.investments.show.login_to_comment") %></p>
+        <%= link_to t("devise_views.menu.login_items.login"), new_user_session_path, class: "investment-login-btn" %>
+      </div>
+    <% end %>
+
+    <p class="investment-sort">
+      <span><%= t("budgets.investments.index.sort") %></span>
+      <% valid_orders.each_with_index do |order, index| %>
+        <% if index.positive? %>
+          <span class="investment-sort-dot" aria-hidden="true">·</span>
+        <% end %>
+        <%= link_to t("comments.orders.#{order}"),
+                    current_path_with_query_params(order: order, page: 1, anchor: "comments"),
+                    class: ("is-active" if order == current_order) %>
+      <% end %>
+    </p>
+
+    <% if current_user %>
+      <%= render Comments::FormComponent.new(investment) %>
+    <% end %>
+
+    <%= render "comments/comment_list", comments: @comment_tree.root_comments %>
+    <%= paginate @comment_tree.root_comments, params: { anchor: "comments" } %>
+  </section>
+
+  <section class="investment-section" id="tab-milestones">
+    <div class="investment-follow">
+      <div>
+        <h2><%= t("budgets.investments.show.follow_project") %></h2>
+        <% if investment.milestones.none? %>
+          <p class="investment-muted"><%= t("budgets.investments.show.no_milestones") %></p>
+        <% end %>
+      </div>
+      <% if drawing %>
+        <%= image_tag image_path_for("budget_executions.png"), class: "investment-drawing", alt: "" %>
+      <% end %>
+    </div>
+    <% if investment.milestones.any? %>
+      <% milestones = investment.milestones.order_by_publication_date.to_a %>
+      <% current_milestone = milestones.reverse.find { |item| item.publication_date <= Time.current } %>
+      <ul class="investment-milestones">
+        <% milestones.each do |milestone| %>
+          <% date = milestone.publication_date&.to_date %>
+          <% milestone_state = if milestone == current_milestone
+                                 "is-now"
+                               elsif milestone.publication_date <= Time.current
+                                 "is-done"
+                               end %>
+          <li class="<%= milestone_state %>">
+            <% if date.present? %>
+              <p class="investment-milestone-date">
+                <%= "#{date.day}. #{t("budgets.show.phase_months")[date.month - 1]} #{date.year}" %>
+              </p>
+            <% end %>
+
+            <% if milestone.status.present? %>
+              <p class="investment-milestone-status"><%= milestone.status.name %></p>
+            <% end %>
+
+            <% if milestone.title.present? %>
+              <p class="investment-milestone-title"><%= milestone.title %></p>
+            <% end %>
+
+            <% if milestone.description.present? %>
+              <div class="investment-milestone-text">
+                <%= sanitize_and_auto_link(milestone.description) %>
+              </div>
+            <% end %>
+
+            <% if milestone.image.present? %>
+              <%= image_tag milestone.image.variant(:large), alt: milestone.image.title, class: "investment-milestone-image" %>
+            <% end %>
+
+            <% if milestone.documents.present? %>
+              <div class="investment-milestone-documents">
+                <% milestone.documents.each do |document| %>
+                  <%= render Documents::DocumentComponent.new(document) %>
+                <% end %>
+              </div>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+</section>

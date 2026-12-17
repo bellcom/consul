@@ -8,26 +8,25 @@
   <% provide :main_class, "vote-guide-page" %>
   <%= render "pages/vote_guide", page: @custom_page %>
 <% else %>
-  <div class="row margin-top">
-    <div class="small-12 medium-9 column">
-      <h1><%= @custom_page.title %></h1>
-      <% if @custom_page.subtitle.present? %>
-        <h2><%= @custom_page.subtitle %></h2>
-      <% end %>
+  <% provide :main_class, "plain-page" %>
+  <article class="plain-page">
+    <% if @custom_page.subtitle.present? %>
+      <h2 class="plain-page-eyebrow"><%= @custom_page.subtitle %></h2>
+    <% end %>
+    <h1><%= @custom_page.title %></h1>
 
+    <div class="plain-page-text">
       <%= auto_link_already_sanitized_html AdminWYSIWYGSanitizer.new.sanitize(@custom_page.content) %>
     </div>
 
     <% if @custom_page.print_content_flag %>
-      <div class="small-12 medium-3 column">
+      <div class="plain-page-print">
         <%= render "/shared/print" %>
       </div>
     <% end %>
 
     <% if @cards.any? %>
-      <div class="small-12 column">
-        <%= render "shared/cards", cards: @cards %>
-      </div>
+      <%= render "shared/cards", cards: @cards %>
     <% end %>
-  </div>
+  </article>
 <% end %>

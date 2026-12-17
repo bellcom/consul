@@ -18,13 +18,13 @@
   </div>
 
   <% if page.steps_heading.present? %>
-    <p class="vote-guide-kicker"><%= page.steps_heading %></p>
+    <p class="vote-guide-steps-heading"><%= page.steps_heading %></p>
   <% end %>
 
   <% if page.steps.any? %>
     <div class="vote-guide-steps">
       <% page.steps.each_with_index do |step, index| %>
-        <article class="vote-guide-step">
+        <article class="vote-guide-step <%= "is-lead" if index.zero? %>">
           <div class="vote-guide-copy">
             <span class="vote-guide-number"><%= index + 1 %></span>
             <h2><%= step.title %></h2>

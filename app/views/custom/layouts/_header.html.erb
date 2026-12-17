@@ -8,7 +8,6 @@
     <% if current_user %>
       <ul class="account-menu menu" data-responsive-menu="medium-dropdown">
         <%= render Layout::AdminLoginItemsComponent.new(current_user) %>
-        <%= render Layout::NotificationItemComponent.new(current_user) %>
 
         <% unless Rails.application.multitenancy_management_mode? %>
           <li>

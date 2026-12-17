@@ -38,6 +38,15 @@ main.vote-guide-page {
     margin: 26px 0 14px;
   }
 
+  .vote-guide-steps-heading {
+    color: #265448;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin: 28px 0 8px;
+    text-transform: uppercase;
+  }
+
   .vote-guide-intro,
   .vote-guide-tally {
     color: #437c6e;
@@ -126,6 +135,11 @@ main.vote-guide-page {
     &.is-narrow {
       max-width: 300px;
     }
+  }
+
+  .vote-guide-step.is-lead .vote-guide-shot {
+    justify-self: start;
+    max-width: 480px;
   }
 
   .vote-guide-tablewrap {

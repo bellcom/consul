@@ -84,6 +84,13 @@ da:
         description_help: Hvad vil du lave, hvem får glæde af det, og hvad cirka koster det?
         choose_categories: Vælg de kategorier, der passer
         submit: Opret forslag
+      show:
+        back: "← Gå tilbage"
+        number: "Forslag nr."
+        comments_label: kommentarer
+        follow_project: Følg projektet
+        no_milestones: Der er ingen milepæle endnu.
+        login_to_comment: Du skal logge ind eller oprette en bruger for at skrive en kommentar.
     results:
       title: "Resultat af deltagerbudgettet i %{name}"
       breadcrumb: Resultater
@@ -196,6 +203,9 @@ da:
           remainder: Tilbage i budgettet
           gets_money: Får penge
           skipped: Springes over
+  milestones:
+    index:
+      no_milestones: Der er ingen milepæle endnu.
 
 en:
   budgets:
@@ -283,6 +293,13 @@ en:
         description_help: What do you want to make, who will enjoy it, and roughly what does it cost?
         choose_categories: Choose the categories that fit
         submit: Create proposal
+      show:
+        back: "← Go back"
+        number: "Proposal no."
+        comments_label: comments
+        follow_project: Follow the project
+        no_milestones: There are no milestones yet.
+        login_to_comment: You need to sign in or create an account to write a comment.
     results:
       title: "Result of the participatory budget in %{name}"
       breadcrumb: Results
@@ -395,3 +412,6 @@ en:
           remainder: Left in the budget
           gets_money: Receives money
           skipped: Skipped
+  milestones:
+    index:
+      no_milestones: There are no milestones yet.

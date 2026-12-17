@@ -22,16 +22,42 @@ body.public {
 
 .site-locale {
   align-items: center;
-  background: $soa-paper;
+  background: $soa-green-deep;
+  color: $soa-nav-text;
   display: flex;
-  font-size: 13px;
+  font-size: 12px;
   gap: 16px;
   justify-content: flex-end;
-  padding: 8px 26px;
+  line-height: 1.2;
+  padding: 3px 26px;
 
   .locale,
   .locale-form {
+    align-items: center;
+    display: flex;
+    gap: 8px;
     margin: 0;
+  }
+
+  label {
+    color: inherit;
+    margin: 0;
+  }
+
+  select {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.45);
+    color: inherit;
+    font-size: 12px;
+    height: 1.5rem;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0 1.2rem 0 0.35rem;
+    width: auto;
+  }
+
+  a {
+    color: $soa-nav-text;
   }
 
   .external-links {
@@ -52,7 +78,7 @@ body.public {
 
     a,
     button {
-      color: $soa-ink;
+      color: $soa-nav-text;
       font-weight: 600;
       text-decoration: none;
     }
@@ -60,6 +86,11 @@ body.public {
     .submenu {
       background: #fff;
       z-index: 20;
+
+      a,
+      button {
+        color: $soa-ink;
+      }
     }
   }
 }
@@ -71,11 +102,11 @@ body.public {
   display: flex;
   flex-wrap: wrap;
   gap: 18px 28px;
-  padding: 16px 26px;
+  padding: 18px 26px;
 }
 
 .site-nav-brand {
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 600;
   line-height: 1.2;
   margin: 0;
@@ -94,7 +125,7 @@ body.public {
   }
 
   img {
-    height: 34px;
+    height: 48px;
     width: auto;
   }
 }
@@ -113,7 +144,7 @@ body.public {
 
   a {
     color: $soa-nav-text;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 500;
     text-decoration: none;
 
@@ -148,7 +179,7 @@ body.public {
   color: #fff;
   cursor: pointer;
   display: inline-flex;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: normal;
   padding: 8px 16px;
   text-decoration: none;

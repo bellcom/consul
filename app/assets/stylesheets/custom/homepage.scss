@@ -23,7 +23,7 @@
 
     h1 {
       color: #265448;
-      font-size: 34px;
+      font-size: 46px;
       font-weight: 700;
       letter-spacing: 0;
       line-height: 1.15;
@@ -60,7 +60,7 @@
   .home-eyebrow {
     color: #8a5200;
     display: block;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -68,7 +68,7 @@
 
   .home-hero-head h2 {
     color: #265448;
-    font-size: 18px;
+    font-size: 26px;
     font-weight: 700;
     letter-spacing: 0.03em;
     margin: 0;
@@ -98,8 +98,9 @@
 
   .home-active {
     display: grid;
-    gap: 22px;
-    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1040px;
   }
 
   .home-empty {
@@ -119,11 +120,11 @@
 
   .home-budget-photo {
     background: linear-gradient(165deg, #e6f0ed 0%, #cfe3dd 100%);
-    min-height: 180px;
+    min-height: 168px;
 
     img {
       display: block;
-      height: 210px;
+      height: 168px;
       object-fit: cover;
       width: 100%;
     }
@@ -133,8 +134,8 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 8px;
-    padding: 18px 22px 22px;
+    gap: 6px;
+    padding: 14px 18px 16px;
   }
 
   .home-budget-phase {
@@ -150,7 +151,8 @@
   }
 
   .home-budget-body h3 {
-    font-size: 24px;
+    font-size: 18px;
+    font-weight: 600;
     margin: 0;
 
     a {
@@ -161,7 +163,7 @@
 
   .home-budget-body p {
     color: #437c6e;
-    font-size: 15px;
+    font-size: 14px;
     margin: 0;
   }
 
@@ -178,8 +180,9 @@
     background: #437c6e;
     border-radius: 999px;
     color: #fff;
+    font-size: 13px;
     font-weight: 600;
-    padding: 8px 14px;
+    padding: 6px 12px;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -290,6 +293,7 @@
 
     .home-active {
       grid-template-columns: 1fr;
+      max-width: none;
     }
 
     .home-hero-image {
@@ -299,7 +303,11 @@
     }
 
     .home-hero-copy h1 {
-      font-size: 26px;
+      font-size: 32px;
+    }
+
+    .home-hero-head h2 {
+      font-size: 20px;
     }
   }
 }

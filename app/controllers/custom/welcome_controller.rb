@@ -7,7 +7,7 @@ class WelcomeController
     consul_index
 
     published_budgets = Budget.published.order(created_at: :desc)
-    @active_budgets = published_budgets.open
+    @active_budgets = published_budgets.open.limit(2)
     @previous_budgets = published_budgets.finished
   end
 end

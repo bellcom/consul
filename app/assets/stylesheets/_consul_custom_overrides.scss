@@ -10,3 +10,6 @@
 //
 // The variables you can override are defined in the
 // `_settings.scss` and `_consul_settings.scss` files.
+
+// A little wider than Consul's 1200px column, with space still left at the sides.
+$global-width: rem-calc(1360);
